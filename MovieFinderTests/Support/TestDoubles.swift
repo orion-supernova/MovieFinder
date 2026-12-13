@@ -49,6 +49,10 @@ nonisolated final class RecordingMovieService: MovieService, @unchecked Sendable
         try await base.details(for: id)
     }
 
+    func person(for id: Person.ID) async throws -> Person {
+        try await base.person(for: id)
+    }
+
     func search(_ query: String, page: Int) async throws -> Page<Movie> {
         lock.withLock { _searches.append(query) }
         return try await base.search(query, page: page)

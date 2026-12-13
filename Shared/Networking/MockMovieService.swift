@@ -23,6 +23,14 @@ nonisolated struct MockMovieService: MovieService {
         return detail
     }
 
+    func person(for id: Person.ID) async throws -> Person {
+        try await simulate()
+        guard let person = SampleData.person(for: id) else {
+            throw TMDBError.notFound
+        }
+        return person
+    }
+
     func search(_ query: String, page: Int) async throws -> Page<Movie> {
         try await simulate()
         let matches = SampleData.movies.filter { $0.title.localizedStandardContains(query) }
