@@ -63,9 +63,11 @@ struct MovieDetailView: View {
         #endif
         .navigationTitle(showsNavigationTitle ? movie.title : "")
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                FavoriteButton(movie: detail?.movie ?? movie)
-                    .tint(.pink)
+            if showsNavigationTitle {
+                ToolbarItem(placement: .primaryAction) {
+                    FavoriteButton(movie: detail?.movie ?? movie)
+                        .tint(.pink)
+                }
             }
             ToolbarItem(placement: .primaryAction) {
                 ShareLink(item: URL(string: "https://www.themoviedb.org/movie/\(movie.id)")!) {
