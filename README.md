@@ -48,7 +48,7 @@
 | 🔥 **Trending, Popular, Top Rated** | Fresh every day, with a hero carousel and endless scrolling |
 | 🎬 **Rich details** | Cast, trailers, similar movies. Tap any actor to see their films |
 | ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac, Vision Pro and Watch |
-| 👋 **A friendly first run** | One welcome screen that connects your key, then animated tips right where you need them |
+| 👋 **A friendly first run** | One welcome screen that connects your key, then a short tour of animated tips, one step at a time |
 | ⚡️ **Fast, even offline** | Smart caching only downloads what changed |
 | ♿️ **Made for everyone** | VoiceOver, Dynamic Type and Reduce Motion, checked with Apple's audit |
 | 🇹🇷 **Speaks your language** | English and Turkish, with movie info in your language |
@@ -131,13 +131,13 @@ There's no "Sync Now" button, because iCloud syncs on its own schedule and offer
 | **HTTP caching** | `URLCache` with ETag revalidation, so unchanged data isn't downloaded again, and an offline fallback |
 | **Security** | API key in the Keychain, never in source control |
 | **SwiftUI, current APIs** | `Tab`/`TabSection` with `.sidebarAdaptable`, zoom transitions, `@Entry`, `PreviewModifier`, `onGeometryChange`, `backgroundExtensionEffect`, TipKit |
-| **Micro-animations** | SF Symbol effects (bounce, breathe, wiggle, rotate), keyframe hints that show how to use a tip, staggered welcome. All respect Reduce Motion |
+| **Micro-animations** | SF Symbol effects (bounce, breathe, wiggle, rotate), a finger in each tip that swipes, scrolls or taps, keyframe hints that move the screen the same way, staggered welcome. All respect Reduce Motion |
 | **Zero dependencies** | Only Apple frameworks |
 
 ## ✅ Quality
 
 - **75 unit tests** (Swift Testing): decoding, caching, networking, stores, favorites, iCloud sync, onboarding.
-- **12 UI tests** (XCTest), running on sample data with no network: browse, details, cast, search, favorites, settings, report a problem, welcome flow, Turkish, and the accessibility audit.
+- **13 UI tests** (XCTest), running on sample data with no network: browse, details, cast, search, favorites, settings, report a problem, welcome flow, the tip tour, Turkish, and the accessibility audit.
 - **Previews everywhere**: every screen has `#Preview`s that run offline on sample data.
 - **Report a Problem** collects the app version, OS and a readable device model (*"iPhone17,5 (iPhone 16e)"*), plus an optional screenshot. Everything that will be sent is shown first.
 
@@ -177,7 +177,7 @@ Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. For a
 <details>
 <summary><b>Developer guide</b></summary>
 
-Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 80 Swift files.
+Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 81 Swift files.
 </details>
 
 <details>
