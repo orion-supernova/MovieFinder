@@ -787,16 +787,6 @@
         }
       }
     },
-    "Saved" : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaydedildi"
-          }
-        }
-      }
-    },
     "Saved Movies" : {
       "localizations" : {
         "tr" : {
