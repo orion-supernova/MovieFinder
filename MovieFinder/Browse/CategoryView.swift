@@ -45,9 +45,9 @@ struct FeedView: View {
                                 SectionHeader(feed.category.subtitle)
                                     .padding(.horizontal, 20)
 
-                                PosterGrid(movies: Array(feed.movies.dropFirst(heroCount))) { movie in
+                                PosterGrid(movies: Array(feed.movies.dropFirst(heroCount)), onAppear: { movie in
                                     Task { await feed.loadMore(after: movie) }
-                                }
+                                }, showsFavoriteTip: true)
                             }
 
                             if feed.isLoadingMore {
@@ -63,7 +63,7 @@ struct FeedView: View {
                 }
             }
         }
-        .task {
+        .task(id: feed.generation) {
             await feed.loadIfNeeded()
         }
         .focusedSceneValue(\.refreshFeed, feed)

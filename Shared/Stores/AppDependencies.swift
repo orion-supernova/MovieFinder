@@ -11,6 +11,8 @@ struct AppDependencies {
     var searchDebouncer: QueryDebouncer
     var persistence: PersistenceController?
     var screenCapture: any ScreenCapturing = SystemScreenCapture()
+    var defaults: UserDefaults = .standard
+    var showsWelcome: Bool?
     var supportEmail = AppDependencies.supportEmail
 }
 
@@ -55,7 +57,9 @@ extension AppDependencies {
             syncStatus: .temporary,
             searchDebouncer: .immediate,
             persistence: nil,
-            screenCapture: StubScreenCapture()
+            screenCapture: StubScreenCapture(),
+            defaults: UserDefaults(suiteName: "MovieFinder.mock.\(UUID().uuidString)") ?? .standard,
+            showsWelcome: false
         )
     }
 
@@ -63,13 +67,16 @@ extension AppDependencies {
         .mock(service: MockMovieService(latency: .milliseconds(400)), favorites: Array(SampleData.movies.prefix(4)))
     }
 
-    static var uiTesting: AppDependencies {
-        .mock()
+    static func uiTesting(_ process: ProcessInfo = .processInfo) -> AppDependencies {
+        let arguments = process.arguments
+        var dependencies = AppDependencies.mock(credential: arguments.contains("-no-api-key") ? nil : "mock-api-key")
+        dependencies.showsWelcome = arguments.contains("-show-welcome")
+        return dependencies
     }
 
     static func forCurrentProcess(_ process: ProcessInfo = .processInfo) -> AppDependencies {
         if process.arguments.contains("-ui-testing") || process.environment["XCTestConfigurationFilePath"] != nil {
-            return .uiTesting
+            return .uiTesting(process)
         }
         return .live()
     }

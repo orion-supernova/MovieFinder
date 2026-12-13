@@ -119,8 +119,9 @@ nonisolated struct Diagnostics: Equatable, Sendable {
     }
 
     private static var hardwareModel: String {
-        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
-            return "\(simulated) (Simulator)"
+        let environment = ProcessInfo.processInfo.environment
+        if let simulated = environment["SIMULATOR_MODEL_IDENTIFIER"] {
+            return DeviceModel.describe(simulated, simulatorName: environment["SIMULATOR_DEVICE_NAME"])
         }
         #if os(macOS)
         let key = "hw.model"
@@ -131,6 +132,6 @@ nonisolated struct Diagnostics: Equatable, Sendable {
         sysctlbyname(key, nil, &size, nil, 0)
         var value = [CChar](repeating: 0, count: size)
         sysctlbyname(key, &value, &size, nil, 0)
-        return String(decoding: value.prefix { $0 != 0 }.map(UInt8.init), as: UTF8.self)
+        return DeviceModel.describe(String(decoding: value.prefix { $0 != 0 }.map(UInt8.init), as: UTF8.self))
     }
 }

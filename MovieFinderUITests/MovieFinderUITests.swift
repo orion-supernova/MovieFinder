@@ -127,6 +127,39 @@ final class MovieFinderUITests: XCTestCase {
     }
 
     @MainActor
+    func testWelcomeAsksForKeyWhenMissing() {
+        app.launchArguments += ["-show-welcome", "-no-api-key"]
+        launch()
+
+        let welcome = app.descendants(matching: .any)["welcome"].firstMatch
+        XCTAssertTrue(welcome.waitForExistence(timeout: 5))
+        let continueButton = app.buttons["welcome.continue"].firstMatch
+        XCTAssertFalse(continueButton.isEnabled)
+
+        let field = app.secureTextFields["welcome.keyField"].firstMatch
+        field.tap()
+        field.typeText("0123456789abcdef0123456789abcdef")
+        XCTAssertTrue(continueButton.isEnabled)
+        continueButton.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["poster.1"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(welcome.exists)
+    }
+
+    @MainActor
+    func testWelcomeSkipsKeyWhenConfigured() throws {
+        app.launchArguments += ["-show-welcome"]
+        launch()
+
+        XCTAssertTrue(app.descendants(matching: .any)["welcome"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.secureTextFields["welcome.keyField"].exists)
+        try audit()
+        app.buttons["welcome.continue"].firstMatch.tap()
+
+        XCTAssertTrue(app.descendants(matching: .any)["poster.1"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testFavoritesStartsEmpty() {
         launch()
 

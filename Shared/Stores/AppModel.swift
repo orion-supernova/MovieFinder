@@ -13,6 +13,7 @@ final class AppModel {
     let credentials: CredentialsStore
     let storage: StorageStore
     let feedback: FeedbackStore
+    let onboarding: OnboardingStore
     let imageLoader: any ImageLoading
 
     @ObservationIgnored private var subscription: AnyCancellable?
@@ -30,6 +31,10 @@ final class AppModel {
             .current(sync: syncName)
         }
         imageLoader = dependencies.imageLoader
+        let service = dependencies.movieService
+        onboarding = OnboardingStore(defaults: dependencies.defaults, showsWelcome: dependencies.showsWelcome) {
+            _ = try await service.movies(in: .trending, page: 1)
+        }
 
         subscription = credentials.changes.sink { [catalog, details, people] in
             catalog.reset()
@@ -53,6 +58,7 @@ extension View {
             .environment(model.credentials)
             .environment(model.storage)
             .environment(model.feedback)
+            .environment(model.onboarding)
             .environment(\.imageLoader, model.imageLoader)
     }
 }

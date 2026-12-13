@@ -1,8 +1,10 @@
 import SwiftUI
+import TipKit
 
 struct PosterGrid: View {
     let movies: [Movie]
     var onAppear: ((Movie) -> Void)?
+    var showsFavoriteTip = false
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -29,6 +31,7 @@ struct PosterGrid: View {
                     FavoriteButton(movie: movie)
                 }
                 .favoriteAccessibilityAction(movie)
+                .popoverTip(showsFavoriteTip && movie.id == movies.first?.id ? FavoriteHoldTip() : nil, arrowEdge: .top)
                 .onAppear {
                     onAppear?(movie)
                 }

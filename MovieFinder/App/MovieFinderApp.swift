@@ -4,6 +4,10 @@ import SwiftUI
 struct MovieFinderApp: App {
     @State private var model = AppModel(dependencies: .forCurrentProcess())
 
+    init() {
+        MovieTips.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

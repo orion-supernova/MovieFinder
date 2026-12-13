@@ -187,6 +187,16 @@
         }
       }
     },
+    "Choose a language just for this app in system settings. Tips come back the next time you open the app." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem ayarlarından yalnızca bu uygulama için dil seçebilirsiniz. İpuçları uygulamayı bir sonraki açışınızda yeniden görünür."
+          }
+        }
+      }
+    },
     "Clear Cache" : {
       "localizations" : {
         "tr" : {
@@ -207,6 +217,16 @@
         }
       }
     },
+    "Connect and Continue" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlan ve Devam Et"
+          }
+        }
+      }
+    },
     "Connect to TMDB" : {
       "localizations" : {
         "tr" : {
@@ -223,6 +243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bağlı"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam"
           }
         }
       }
@@ -267,12 +297,32 @@
         }
       }
     },
+    "Discover What's Trending" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündemdekileri Keşfedin"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bitti"
+          }
+        }
+      }
+    },
+    "Explore the Cast" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncuları Keşfedin"
           }
         }
       }
@@ -397,6 +447,16 @@
         }
       }
     },
+    "Keep Your Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerinizi Saklayın"
+          }
+        }
+      }
+    },
     "Known For" : {
       "localizations" : {
         "tr" : {
@@ -427,6 +487,16 @@
         }
       }
     },
+    "Meet the Cast" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncularla Tanışın"
+          }
+        }
+      }
+    },
     "More Like This" : {
       "localizations" : {
         "tr" : {
@@ -443,6 +513,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Film Verileri"
+          }
+        }
+      }
+    },
+    "MovieFinder uses The Movie Database. Paste your free API key to get started." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MovieFinder, The Movie Database’i kullanır. Başlamak için ücretsiz API anahtarınızı yapıştırın."
           }
         }
       }
@@ -537,12 +617,12 @@
         }
       }
     },
-    "Opens system settings, where you can choose a language just for this app." : {
+    "Opens system settings" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yalnızca bu uygulama için dil seçebileceğiniz sistem ayarlarını açar."
+            "value" : "Sistem ayarlarını açar"
           }
         }
       }
@@ -563,6 +643,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afişler ve film verileri anında açılması ve çevrimdışıyken de görüntülenebilmesi için saklanır. Gerektiğinde yeniden indirilir."
+          }
+        }
+      }
+    },
+    "Quick Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı Favoriler"
           }
         }
       }
@@ -667,6 +757,16 @@
         }
       }
     },
+    "Save movies you love. They sync across your devices with iCloud." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sevdiğiniz filmleri kaydedin. iCloud ile tüm aygıtlarınızda eşzamanlanır."
+          }
+        }
+      }
+    },
     "Saved" : {
       "localizations" : {
         "tr" : {
@@ -767,6 +867,16 @@
         }
       }
     },
+    "Show Welcome and Tips Again" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karşılama ve İpuçlarını Yeniden Göster"
+          }
+        }
+      }
+    },
     "Shows movie details" : {
       "localizations" : {
         "tr" : {
@@ -837,6 +947,26 @@
         }
       }
     },
+    "Swipe for More" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazlası İçin Kaydırın"
+          }
+        }
+      }
+    },
+    "Swipe sideways through today's biggest movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günün en çok konuşulan filmleri arasında yana kaydırın."
+          }
+        }
+      }
+    },
     "Syncing with iCloud" : {
       "localizations" : {
         "tr" : {
@@ -853,6 +983,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sistem"
+          }
+        }
+      }
+    },
+    "Tap any actor to see their biography and movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografisini ve filmlerini görmek için herhangi bir oyuncuya dokunun."
+          }
+        }
+      }
+    },
+    "Tap anyone in the cast to see their biography and movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografisini ve filmlerini görmek için oyunculardan birine dokunun."
           }
         }
       }
@@ -967,6 +1117,16 @@
         }
       }
     },
+    "TMDB didn't accept this key. Check it and try again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB bu anahtarı kabul etmedi. Kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
     "TMDB didn't accept your API key. Check it and try again." : {
       "localizations" : {
         "tr" : {
@@ -1007,6 +1167,16 @@
         }
       }
     },
+    "Touch and hold any poster to add it to your favorites." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerinize eklemek için herhangi bir afişe dokunup basılı tutun."
+          }
+        }
+      }
+    },
     "Trailer" : {
       "localizations" : {
         "tr" : {
@@ -1023,6 +1193,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gündemde"
+          }
+        }
+      }
+    },
+    "Trending, popular and top rated movies, fresh every day." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündemdeki, popüler ve en yüksek puanlı filmler, her gün yenilenir."
           }
         }
       }
@@ -1063,6 +1243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oy Sayısı"
+          }
+        }
+      }
+    },
+    "Welcome to MovieFinder" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MovieFinder’a Hoş Geldiniz"
           }
         }
       }

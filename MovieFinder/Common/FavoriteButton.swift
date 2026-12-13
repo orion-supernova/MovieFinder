@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct FavoriteButton: View {
     let movie: Movie
@@ -13,6 +14,7 @@ struct FavoriteButton: View {
             withAnimation(.snappy) {
                 favorites.toggle(movie)
             }
+            FavoriteHoldTip().invalidate(reason: .actionPerformed)
         } label: {
             Label(title(isFavorite: isFavorite), systemImage: isFavorite ? "heart.fill" : "heart")
                 .contentTransition(.symbolEffect(.replace))

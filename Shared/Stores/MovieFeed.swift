@@ -7,6 +7,7 @@ final class MovieFeed: Identifiable {
     private(set) var movies: [Movie] = []
     private(set) var phase: Loadable<Void> = .idle
     private(set) var isLoadingMore = false
+    private(set) var generation = 0
 
     @ObservationIgnored private let service: any MovieService
     @ObservationIgnored private var page = 0
@@ -83,6 +84,7 @@ final class MovieFeed: Identifiable {
         page = 0
         totalPages = 1
         phase = .idle
+        generation += 1
     }
 }
 

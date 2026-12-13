@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(OnboardingStore.self) private var onboarding
 
     @State private var isConfirmingClear = false
 
@@ -30,18 +31,41 @@ struct SettingsView: View {
                 Button {
                     openURL(.languageSettings)
                 } label: {
-                    LabeledContent {
+                    HStack {
+                        Label {
+                            Text("Language")
+                                .foregroundStyle(.primary)
+                        } icon: {
+                            Image(systemName: "globe")
+                        }
+                        Spacer()
                         Text(Bundle.main.currentLanguageName)
-                    } label: {
-                        Label("Language", systemImage: "globe")
+                            .foregroundStyle(.secondary)
+                        Image(systemName: "arrow.up.forward.app")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
                     }
+                    .contentShape(.rect)
                 }
-                .foregroundStyle(.primary)
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens system settings")
                 .accessibilityIdentifier("settings.language")
+
+                Button {
+                    onboarding.reset()
+                    MovieTips.scheduleReset()
+                    #if !os(macOS)
+                    dismiss()
+                    #endif
+                } label: {
+                    Label("Show Welcome and Tips Again", systemImage: "sparkles")
+                }
+                .accessibilityIdentifier("settings.resetOnboarding")
             } header: {
                 Text("General")
             } footer: {
-                Text("Opens system settings, where you can choose a language just for this app.")
+                Text("Choose a language just for this app in system settings. Tips come back the next time you open the app.")
             }
 
             Section {
