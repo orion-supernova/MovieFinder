@@ -13,10 +13,12 @@ protocol FavoritesRepository: AnyObject {
 final class SwiftDataFavoritesRepository: FavoritesRepository {
     let changes: AnyPublisher<Void, Never>
 
+    private let container: ModelContainer
     private let context: ModelContext
     private let localChanges = PassthroughSubject<Void, Never>()
 
     init(container: ModelContainer) {
+        self.container = container
         context = container.mainContext
 
         let remoteChanges = NotificationCenter.default
@@ -26,7 +28,6 @@ final class SwiftDataFavoritesRepository: FavoritesRepository {
 
         changes = localChanges
             .merge(with: remoteChanges)
-            .receive(on: DispatchQueue.main)
             .eraseToAnyPublisher()
     }
 
