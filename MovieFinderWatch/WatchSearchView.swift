@@ -4,23 +4,25 @@ struct WatchSearchView: View {
     @Environment(SearchStore.self) private var search
 
     var body: some View {
-        NavigationStack {
-            content
-                .navigationTitle(search.submittedQuery.isEmpty ? Text("Search") : Text(verbatim: search.submittedQuery))
-                .toolbar {
-                    if search.state != .idle {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            searchLink {
-                                Image(systemName: "magnifyingglass")
-                            }
-                            .accessibilityLabel("Search")
+        content
+            .navigationTitle(search.submittedQuery.isEmpty ? Text("Search") : Text(verbatim: search.submittedQuery))
+            .toolbar {
+                if search.state != .idle {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        searchLink {
+                            Image(systemName: "magnifyingglass")
                         }
+                        .accessibilityLabel("Search")
                     }
                 }
-                .navigationDestination(for: Movie.self) { movie in
-                    WatchDetailView(movie: movie)
+            }
+            #if DEBUG
+            .task {
+                if let query = UserDefaults.standard.string(forKey: "search-query"), search.query.isEmpty {
+                    search.query = query
                 }
-        }
+            }
+            #endif
     }
 
     @ViewBuilder
@@ -69,5 +71,7 @@ struct WatchSearchView: View {
 }
 
 #Preview(traits: .mockData) {
-    WatchSearchView()
+    NavigationStack {
+        WatchSearchView()
+    }
 }
