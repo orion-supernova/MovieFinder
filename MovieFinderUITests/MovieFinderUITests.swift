@@ -1,0 +1,89 @@
+import XCTest
+
+final class MovieFinderUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        app = await MainActor.run { XCUIApplication() }
+    }
+
+    @MainActor
+    func testBrowseShowsAllCategories() {
+        launch()
+
+        XCTAssertTrue(app.staticTexts["Moth & Lamp"].firstMatch.waitForExistence(timeout: 5))
+
+        tab("Popular").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["feed.popular"].waitForExistence(timeout: 5))
+
+        tab("Top Rated").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["feed.topRated"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFavoritingAMovieAddsItToFavorites() {
+        launch()
+
+        let poster = app.descendants(matching: .any)["poster.1"].firstMatch
+        XCTAssertTrue(poster.waitForExistence(timeout: 5))
+        poster.tap()
+
+        let favoriteButton = app.buttons["favoriteButton"].firstMatch
+        XCTAssertTrue(favoriteButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Cast"].waitForExistence(timeout: 5))
+        favoriteButton.tap()
+
+        tab("Favorites").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["poster.1"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFavoritesStartsEmpty() {
+        launch()
+
+        tab("Favorites").tap()
+        XCTAssertTrue(app.staticTexts["No Favorites Yet"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSearchFindsMovies() {
+        launch()
+
+        tab("Search").tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("kite")
+
+        XCTAssertTrue(app.descendants(matching: .any)["searchResult.15"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSearchShowsEmptyState() {
+        launch()
+
+        tab("Search").tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("zzzz")
+
+        XCTAssertTrue(app.staticTexts["No Results for “zzzz”"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func launch() {
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+    }
+
+    @MainActor
+    private func tab(_ title: String) -> XCUIElement {
+        let tabBarButton = app.tabBars.buttons[title]
+        if tabBarButton.exists {
+            return tabBarButton
+        }
+        return app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title)).firstMatch
+    }
+}

@@ -1,1 +1,8 @@
-MovieFinder.xcodeproj/xcuserdata/muratcankoc.xcuserdatad/xcschemes/xcschememanagement.plist
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+Secrets.plist
