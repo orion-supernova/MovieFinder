@@ -89,6 +89,7 @@ struct AnimatedTipStyle: TipViewStyle {
         HStack(alignment: .top, spacing: 12) {
             if let image = configuration.tip.image {
                 TipSymbol(image: image, motion: (configuration.tip as? any AnimatedTip)?.motion)
+                    .id(configuration.tip.id)
             }
 
             VStack(alignment: .leading, spacing: 4) {
