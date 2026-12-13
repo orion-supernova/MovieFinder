@@ -55,9 +55,11 @@ struct MovieDetailView: View {
                 showsNavigationTitle = isPastHeader
             }
         }
-        #if os(iOS)
         .ignoresSafeArea(edges: .top)
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #elseif os(macOS)
+        .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
         #endif
         .navigationTitle(showsNavigationTitle ? movie.title : "")
         .toolbar {
@@ -84,6 +86,7 @@ private struct DetailHeader: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var width: CGFloat = 0
 
     var body: some View {
         let height = headerHeight
@@ -100,6 +103,8 @@ private struct DetailHeader: View {
                     .offset(y: offset > 0 ? 0 : -offset / 3)
             }
             .clipShape(OpenTopRectangle())
+            .backgroundExtensionEffect()
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             .overlay {
                 LinearGradient(
                     stops: [
@@ -148,7 +153,7 @@ private struct DetailHeader: View {
 
     private var headerHeight: CGFloat {
         #if os(macOS)
-        let base: CGFloat = 420
+        let base = max(420, width * 9 / 16)
         #else
         let base: CGFloat = 460
         #endif
