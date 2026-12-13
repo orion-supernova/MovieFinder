@@ -1,0 +1,66 @@
+import Foundation
+
+struct AppDependencies {
+    var movieService: any MovieService
+    var imageLoader: any ImageLoading
+    var credentialResolver: any CredentialProviding
+    var credentialStore: any CredentialStoring
+    var favoritesRepository: any FavoritesRepository
+    var syncStatus: SyncStatus
+    var searchDebouncer: QueryDebouncer
+    var persistence: PersistenceController?
+}
+
+extension AppDependencies {
+    static let iCloudContainer = "iCloud.com.muratcankoc.MovieFinder"
+
+    static func live() -> AppDependencies {
+        #if ICLOUD_SYNC
+        let persistence = PersistenceController.make(.automatic(cloudContainer: iCloudContainer))
+        #else
+        let persistence = PersistenceController.make(.automatic(cloudContainer: nil))
+        #endif
+        let keychain = KeychainCredentialStore()
+        let resolver = CredentialChain(providers: [EnvironmentCredentialProvider(), keychain, BundleCredentialProvider()])
+        return AppDependencies(
+            movieService: TMDBMovieService(credentials: resolver),
+            imageLoader: ImagePipeline.shared,
+            credentialResolver: resolver,
+            credentialStore: keychain,
+            favoritesRepository: SwiftDataFavoritesRepository(container: persistence.container),
+            syncStatus: persistence.syncStatus,
+            searchDebouncer: .debounce(),
+            persistence: persistence
+        )
+    }
+
+    static func mock(
+        service: any MovieService = MockMovieService(),
+        favorites: [Movie] = [],
+        credential: String? = "mock-api-key"
+    ) -> AppDependencies {
+        let store = InMemoryCredentialStore(credential)
+        return AppDependencies(
+            movieService: service,
+            imageLoader: PlaceholderImageLoader(),
+            credentialResolver: store,
+            credentialStore: store,
+            favoritesRepository: InMemoryFavoritesRepository(favorites),
+            syncStatus: .temporary,
+            searchDebouncer: .immediate,
+            persistence: nil
+        )
+    }
+
+    static var preview: AppDependencies {
+        .mock(service: MockMovieService(latency: .milliseconds(400)), favorites: Array(SampleData.movies.prefix(4)))
+    }
+
+    static var uiTesting: AppDependencies {
+        .mock()
+    }
+
+    static func forCurrentProcess() -> AppDependencies {
+        ProcessInfo.processInfo.arguments.contains("-ui-testing") ? .uiTesting : .live()
+    }
+}

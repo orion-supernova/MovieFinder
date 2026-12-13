@@ -30,6 +30,34 @@ nonisolated protocol CredentialProviding: Sendable {
     func credential() -> TMDBCredential?
 }
 
+nonisolated protocol CredentialStoring: CredentialProviding {
+    @discardableResult func save(_ value: String) -> Bool
+    @discardableResult func delete() -> Bool
+}
+
+nonisolated final class InMemoryCredentialStore: CredentialStoring, @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: String?
+
+    init(_ value: String? = nil) {
+        self.value = value
+    }
+
+    func credential() -> TMDBCredential? {
+        lock.withLock { TMDBCredential(value) }
+    }
+
+    func save(_ value: String) -> Bool {
+        lock.withLock { self.value = value }
+        return true
+    }
+
+    func delete() -> Bool {
+        lock.withLock { value = nil }
+        return true
+    }
+}
+
 nonisolated struct StaticCredentialProvider: CredentialProviding {
     let value: TMDBCredential?
 
@@ -57,7 +85,7 @@ nonisolated struct BundleCredentialProvider: CredentialProviding {
     }
 }
 
-nonisolated struct KeychainCredentialStore: CredentialProviding {
+nonisolated struct KeychainCredentialStore: CredentialStoring {
     var service = "MovieFinder.TMDB"
     var account = "credential"
 
