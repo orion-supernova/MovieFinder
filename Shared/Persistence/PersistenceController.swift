@@ -37,20 +37,20 @@ struct PersistenceController {
     private static let logger = Logger(subsystem: "MovieFinder", category: "Persistence")
     private static let schema = Schema([FavoriteMovie.self])
 
-    static func make(_ mode: Mode) -> PersistenceController {
+    static func make(_ mode: Mode, cloud: CloudAvailability = .system) -> PersistenceController {
         switch mode {
         case .automatic(let cloudContainer):
-            if let cloudContainer, FileManager.default.ubiquityIdentityToken != nil,
+            if let cloudContainer, cloud.canSync(cloudContainer),
                let container = try? container(cloudKit: .private(cloudContainer)) {
                 return PersistenceController(container: container, syncStatus: .iCloud)
             }
-            return make(.local)
+            return make(.local, cloud: cloud)
         case .local:
             do {
                 return PersistenceController(container: try container(cloudKit: .none), syncStatus: .local)
             } catch {
                 logger.error("Falling back to in-memory storage: \(error.localizedDescription)")
-                return make(.inMemory)
+                return make(.inMemory, cloud: cloud)
             }
         case .inMemory:
             let configuration = ModelConfiguration("Favorites", schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)

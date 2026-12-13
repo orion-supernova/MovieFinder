@@ -53,6 +53,11 @@ struct SwiftDataFavoritesRepositoryTests {
         #expect(PersistenceController.make(.automatic(cloudContainer: nil)).syncStatus == .local)
     }
 
+    @Test func automaticModeSkipsCloudKitWhenUnavailable() {
+        let persistence = PersistenceController.make(.automatic(cloudContainer: "iCloud.example"), cloud: .unavailable)
+        #expect(persistence.syncStatus == .local)
+    }
+
     @Test func persistsAndRoundTripsMovies() throws {
         let (repository, _) = makeRepository()
         let movie = SampleData.movies[2]
