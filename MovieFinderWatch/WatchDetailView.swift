@@ -12,26 +12,29 @@ struct WatchDetailView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                PosterView(movie: movie, cornerRadius: 10)
-                    .frame(maxWidth: 110)
-                    .frame(maxWidth: .infinity)
+                HStack(alignment: .top, spacing: 10) {
+                    PosterView(movie: movie, cornerRadius: 8)
+                        .frame(width: 64)
 
-                Text(movie.title)
-                    .font(.headline)
-
-                HStack(spacing: 6) {
-                    if let year = movie.releaseYear {
-                        Text(year, format: .number.grouping(.never))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(movie.title)
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .lineLimit(3)
+                        if let year = movie.releaseYear {
+                            Text(year, format: .number.grouping(.never))
+                        }
+                        if let runtime = detail?.runtime {
+                            Text(Duration.seconds(runtime * 60), format: .units(allowed: [.hours, .minutes], width: .narrow))
+                        }
+                        if movie.hasRating {
+                            RatingLabel(rating: movie.voteAverage)
+                        }
                     }
-                    if let runtime = detail?.runtime {
-                        Text(Duration.seconds(runtime * 60), format: .units(allowed: [.hours, .minutes], width: .narrow))
-                    }
-                    if movie.hasRating {
-                        RatingLabel(rating: movie.voteAverage)
-                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
 
                 Button {
                     favorites.toggle(detail?.movie ?? movie)
