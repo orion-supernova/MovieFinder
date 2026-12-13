@@ -847,6 +847,16 @@
         }
       }
     },
+    "Search Movies" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film Ara"
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "tr" : {
@@ -947,6 +957,16 @@
         }
       }
     },
+    "Speak or scribble a title." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir film adı söyleyin ya da yazın."
+          }
+        }
+      }
+    },
     "Storage" : {
       "localizations" : {
         "tr" : {
@@ -1033,16 +1053,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kaydetmek için bir filmdeki kalbe dokunun."
-          }
-        }
-      }
-    },
-    "Tap the search field, then speak or scribble a title." : {
-      "localizations" : {
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arama alanına dokunun, sonra bir film adı söyleyin ya da yazın."
           }
         }
       }

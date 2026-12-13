@@ -1,14 +1,24 @@
 import SwiftUI
 
 struct WatchRootView: View {
+    @State private var page = WatchRootView.initialPage
+
     var body: some View {
-        TabView {
-            WatchFeedView(category: .trending)
-            WatchFeedView(category: .topRated)
-            WatchFavoritesView()
-            WatchSearchView()
+        TabView(selection: $page) {
+            WatchFeedView(category: .trending).tag(0)
+            WatchFeedView(category: .topRated).tag(1)
+            WatchFavoritesView().tag(2)
+            WatchSearchView().tag(3)
         }
         .tabViewStyle(.page)
+    }
+
+    private static var initialPage: Int {
+        #if DEBUG
+        UserDefaults.standard.integer(forKey: "watch-page")
+        #else
+        0
+        #endif
     }
 }
 
@@ -123,6 +133,7 @@ struct WatchMessageView: View {
                     .foregroundStyle(.secondary)
             }
             .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
         }
     }
 }
