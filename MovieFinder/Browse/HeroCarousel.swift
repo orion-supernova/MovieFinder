@@ -1,0 +1,82 @@
+import SwiftUI
+
+struct HeroCarousel: View {
+    let movies: [Movie]
+
+    private let spacing: CGFloat = 16
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(spacing: spacing) {
+                ForEach(movies) { movie in
+                    NavigationLink(value: movie) {
+                        HeroCard(movie: movie)
+                    }
+                    .buttonStyle(.plain)
+                    .movieTransitionSource(movie)
+                    .containerRelativeFrame(.horizontal) { length, _ in
+                        length > 700 ? (length - spacing) / 2 : length
+                    }
+                    #if os(iOS) || os(visionOS)
+                    .hoverEffect(.lift)
+                    #endif
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .contentMargins(.horizontal, 20, for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollIndicators(.hidden)
+        .scrollClipDisabled()
+    }
+}
+
+struct HeroCard: View {
+    let movie: Movie
+
+    var body: some View {
+        BackdropView(movie: movie)
+            .aspectRatio(16 / 10, contentMode: .fit)
+            .overlay {
+                LinearGradient(
+                    stops: [
+                        .init(color: .clear, location: 0.45),
+                        .init(color: .black.opacity(0.75), location: 1),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+            .overlay(alignment: .bottomLeading) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(movie.title)
+                        .font(.title2.bold())
+                        .lineLimit(2)
+                    HStack(spacing: 8) {
+                        if let year = movie.releaseYear {
+                            Text(year, format: .number.grouping(.never))
+                        }
+                        if movie.hasRating {
+                            RatingLabel(rating: movie.voteAverage)
+                        }
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.85))
+                }
+                .foregroundStyle(.white)
+                .padding(20)
+            }
+            .clipShape(.rect(cornerRadius: 24))
+            .contentShape(.rect(cornerRadius: 24))
+            .shadow(color: .black.opacity(0.15), radius: 16, y: 8)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(movie.title)
+            .accessibilityHint("Shows movie details")
+    }
+}
+
+#Preview(traits: .mockData) {
+    NavigationStack {
+        HeroCarousel(movies: Array(SampleData.movies.prefix(5)))
+    }
+}
