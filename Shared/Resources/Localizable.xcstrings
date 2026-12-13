@@ -1556,6 +1556,56 @@
           }
         }
       }
+    },
+    "Scroll for More" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazlası İçin Kaydırın"
+          }
+        }
+      }
+    },
+    "Scroll down to keep discovering. More movies load as you go." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keşfetmeye devam etmek için aşağı kaydırın. Kaydırdıkça yeni filmler yüklenir."
+          }
+        }
+      }
+    },
+    "Tap for Details" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrıntılar İçin Dokunun"
+          }
+        }
+      }
+    },
+    "Tap any poster to see the story, cast and trailer." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuyu, oyuncuları ve fragmanı görmek için bir afişe dokunun."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

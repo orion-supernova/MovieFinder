@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 @main
 struct MovieFinderApp: App {
@@ -12,6 +13,7 @@ struct MovieFinderApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
+                .tipViewStyle(AnimatedTipStyle())
         }
         #if os(macOS)
         .defaultSize(width: 1240, height: 820)
