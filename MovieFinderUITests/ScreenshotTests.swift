@@ -19,7 +19,7 @@ final class ScreenshotTests: XCTestCase {
         sleep(4)
         capture("01-trending", app)
 
-        app.tabBars.buttons["Top Rated"].tap()
+        tab("Top Rated", in: app).tap()
         sleep(4)
         capture("02-top-rated", app)
 
@@ -34,11 +34,11 @@ final class ScreenshotTests: XCTestCase {
             sleep(1)
         }
 
-        app.tabBars.buttons["Favorites"].tap()
+        tab("Favorites", in: app).tap()
         sleep(3)
         capture("04-favorites", app)
 
-        app.tabBars.buttons["Search"].tap()
+        tab("Search", in: app).tap()
         let field = app.searchFields.firstMatch
         if field.waitForExistence(timeout: 5) {
             field.tap()
@@ -46,6 +46,15 @@ final class ScreenshotTests: XCTestCase {
             sleep(4)
             capture("05-search", app)
         }
+    }
+
+    @MainActor
+    private func tab(_ title: String, in app: XCUIApplication) -> XCUIElement {
+        let tabBarButton = app.tabBars.buttons[title]
+        if tabBarButton.exists {
+            return tabBarButton
+        }
+        return app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title)).firstMatch
     }
 
     @MainActor
