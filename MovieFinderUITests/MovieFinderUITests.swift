@@ -76,6 +76,31 @@ final class MovieFinderUITests: XCTestCase {
     }
 
     @MainActor
+    func testAccessibilityAudit() throws {
+        launch()
+        XCTAssertTrue(app.descendants(matching: .any)["poster.1"].firstMatch.waitForExistence(timeout: 5))
+        try audit(.all.subtracting(.contrast))
+
+        app.descendants(matching: .any)["poster.1"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["favoriteButton"].firstMatch.waitForExistence(timeout: 5))
+        try audit(.all.subtracting(.contrast))
+        app.buttons["favoriteButton"].firstMatch.tap()
+
+        tab("Favorites").tap()
+        XCTAssertTrue(app.descendants(matching: .any)["poster.1"].firstMatch.waitForExistence(timeout: 5))
+        try audit()
+    }
+
+    @MainActor
+    func testRunsInTurkish() {
+        app.launchArguments += ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        launch()
+
+        XCTAssertTrue(app.staticTexts["Bugün herkesin izledikleri"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Favoriler"].firstMatch.exists)
+    }
+
+    @MainActor
     func testFavoritesStartsEmpty() {
         launch()
 
@@ -110,8 +135,27 @@ final class MovieFinderUITests: XCTestCase {
     }
 
     @MainActor
+    private func audit(_ types: XCUIAccessibilityAuditType = .all) throws {
+        let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : .null
+        try app.performAccessibilityAudit(for: types) { issue in
+            guard issue.element != nil else {
+                return true
+            }
+            if issue.auditType == .contrast {
+                let isBehindTabBar = issue.element.map { $0.frame.intersects(tabBar) } ?? false
+                let isBorderline = issue.compactDescription.localizedStandardContains("nearly passed")
+                if isBehindTabBar || isBorderline {
+                    return true
+                }
+            }
+            XCTFail("\(issue.auditType): \(issue.compactDescription) (\(issue.detailedDescription)) — \(issue.element?.label ?? "?") at \(issue.element?.frame ?? .zero)")
+            return true
+        }
+    }
+
+    @MainActor
     private func launch() {
-        app.launchArguments = ["-ui-testing"]
+        app.launchArguments.insert("-ui-testing", at: 0)
         app.launch()
     }
 
