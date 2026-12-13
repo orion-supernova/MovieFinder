@@ -177,6 +177,16 @@
         }
       }
     },
+    "Check the spelling or try a new search." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazımı kontrol edin ya da yeni bir arama yapın."
+          }
+        }
+      }
+    },
     "Check your internet connection and try again." : {
       "localizations" : {
         "tr" : {
@@ -563,6 +573,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Henüz Favori Yok"
+          }
+        }
+      }
+    },
+    "No Results" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuç Yok"
           }
         }
       }
@@ -1013,6 +1033,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kaydetmek için bir filmdeki kalbe dokunun."
+          }
+        }
+      }
+    },
+    "Tap the search field, then speak or scribble a title." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arama alanına dokunun, sonra bir film adı söyleyin ya da yazın."
           }
         }
       }
