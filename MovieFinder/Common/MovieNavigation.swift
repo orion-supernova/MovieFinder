@@ -11,6 +11,9 @@ struct MovieDestinations: ViewModifier {
                     .navigationTransition(.zoom(sourceID: movie.id, in: namespace))
                     #endif
             }
+            .navigationDestination(for: CastMember.self) { member in
+                PersonDetailView(member: member)
+            }
             .environment(\.movieTransitionNamespace, namespace)
     }
 }
