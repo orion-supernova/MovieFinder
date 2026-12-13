@@ -20,12 +20,18 @@ extension AppDependencies {
     static let iCloudContainer = "iCloud.com.muratcankoc.MovieFinder"
     static let supportEmail = "muratcankoc@gmail.com"
 
-    static func live() -> AppDependencies {
+    static func live(_ process: ProcessInfo = .processInfo) -> AppDependencies {
         #if ICLOUD_SYNC
-        let persistence = PersistenceController.make(.automatic(cloudContainer: iCloudContainer))
+        var mode = PersistenceController.Mode.automatic(cloudContainer: iCloudContainer)
         #else
-        let persistence = PersistenceController.make(.automatic(cloudContainer: nil))
+        var mode = PersistenceController.Mode.automatic(cloudContainer: nil)
         #endif
+        #if DEBUG
+        if process.arguments.contains("-showcase") {
+            mode = .inMemory
+        }
+        #endif
+        let persistence = PersistenceController.make(mode)
         let keychain = KeychainCredentialStore()
         let resolver = CredentialChain(providers: [EnvironmentCredentialProvider(), keychain, BundleCredentialProvider()])
         return AppDependencies(
@@ -78,6 +84,6 @@ extension AppDependencies {
         if process.arguments.contains("-ui-testing") || process.environment["XCTestConfigurationFilePath"] != nil {
             return .uiTesting(process)
         }
-        return .live()
+        return .live(process)
     }
 }
