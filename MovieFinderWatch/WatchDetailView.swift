@@ -32,21 +32,25 @@ struct WatchDetailView: View {
                 }
                 .accessibilityElement(children: .combine)
 
-                Button {
-                    favorites.toggle(detail?.movie ?? movie)
-                } label: {
-                    Label(isFavorite ? "Saved" : "Favorite", systemImage: isFavorite ? "heart.fill" : "heart")
-                        .contentTransition(.symbolEffect(.replace))
-                }
-                .tint(.pink)
-                .sensoryFeedback(.success, trigger: isFavorite)
-
                 if !movie.overview.isEmpty {
                     Text(detail?.overview ?? movie.overview)
                         .font(.footnote)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    favorites.toggle(detail?.movie ?? movie)
+                } label: {
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .tint(.pink)
+                .accessibilityLabel(isFavorite ? Text("Remove from Favorites") : Text("Add to Favorites"))
+                .sensoryFeedback(.success, trigger: isFavorite)
+            }
         }
         .task {
             await store.load(movie.id)

@@ -34,8 +34,11 @@
 <h3 align="center">On your wrist</h3>
 
 <p align="center">
-  <img src="Docs/Images/watch-trending.png" width="190" alt="Trending on Apple Watch">
-  <img src="Docs/Images/watch-detail.png" width="190" alt="Movie on Apple Watch">
+  <img src="Docs/Images/watch-trending.png" width="155" alt="Trending on Apple Watch">
+  <img src="Docs/Images/watch-toprated.png" width="155" alt="Top Rated on Apple Watch">
+  <img src="Docs/Images/watch-favorites.png" width="155" alt="Favorites on Apple Watch">
+  <img src="Docs/Images/watch-search.png" width="155" alt="Search on Apple Watch">
+  <img src="Docs/Images/watch-detail.png" width="155" alt="Movie on Apple Watch">
 </p>
 
 ## Highlights
@@ -65,7 +68,7 @@
 | 🗂 **iPad** | The same tabs become a sidebar with sections, posters reflow to any window size |
 | 💻 **Mac** | Native sidebar, full-bleed artwork under the toolbar, ⌘R to refresh, a real Settings window, **Help → Report a Problem…** |
 | 🥽 **Vision Pro** | Glass windows with hover highlights on every poster and button |
-| ⌚️ **Apple Watch** | A standalone app: swipe between Trending, Top Rated, Favorites and Search. Search by voice with dictation, and favorite right from your wrist |
+| ⌚️ **Apple Watch** | A standalone app: swipe between Trending, Top Rated, Favorites and Search. Search by voice with dictation, and favorite right from your wrist with the heart at the top |
 
 Liquid Glass buttons are used where the system offers them, with a matching fallback where it doesn't.
 
