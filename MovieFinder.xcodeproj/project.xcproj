@@ -12,6 +12,8 @@
   },
   "files": [
     { "kind": "folder", "path": "MovieFinder", "target-membership": [ "MovieFinder" ] },
+    { "kind": "folder", "path": "Shared", "target-membership": [ "MovieFinder" ] },
+    { "kind": "folder", "path": "Config" },
     {
       "kind": "group",
       "name": "Products",
