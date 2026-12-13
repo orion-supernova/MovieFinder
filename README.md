@@ -45,7 +45,7 @@
 | --- | --- |
 | 🔥 **Trending, Popular, Top Rated** | Fresh every day, with a hero carousel and endless scrolling |
 | 🎬 **Rich details** | Cast, trailers, similar movies. Tap any actor to see their films |
-| ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac and Watch |
+| ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac, Vision Pro and Watch |
 | 👋 **A friendly first run** | One welcome screen that connects your key, then tips right where you need them |
 | ⚡️ **Fast, even offline** | Smart caching only downloads what changed |
 | ♿️ **Made for everyone** | VoiceOver, Dynamic Type and Reduce Motion, checked with Apple's audit |
@@ -57,6 +57,80 @@
   <img src="Docs/Images/iphone-settings.png" width="200" alt="Settings">
   <img src="Docs/Images/iphone-turkish.png" width="200" alt="Turkish">
 </p>
+
+## One app, every screen
+
+| | |
+| --- | --- |
+| 📱 **iPhone** | Tab bar that shrinks as you scroll, zoom transition from poster to details, haptics on favorite |
+| 🗂 **iPad** | The same tabs become a sidebar with sections, posters reflow to any window size |
+| 💻 **Mac** | Native sidebar, full-bleed artwork under the toolbar, ⌘R to refresh, a real Settings window, **Help → Report a Problem…** |
+| 🥽 **Vision Pro** | Glass windows with hover highlights on every poster and button |
+| ⌚️ **Apple Watch** | A standalone app: swipe between Trending and Favorites, favorite right from your wrist |
+
+Liquid Glass buttons are used where the system offers them, with a matching fallback where it doesn't.
+
+## ♿️ Accessibility
+
+Accessibility was part of every screen from the start, not added at the end.
+
+- **VoiceOver**
+  - Every poster reads as one sentence: *"The Odyssey, 2026, rated 8 out of 10, button"*.
+  - Favorite works from the **Actions** rotor, so there's no hunting for a small heart.
+  - Section titles are headers, so the **Headings** rotor jumps between Cast, Similar Movies and more.
+  - Decorative images are hidden, and buttons have clear labels and hints.
+- **Dynamic Type**
+  - Text grows all the way to the largest accessibility sizes.
+  - Grids use fewer, larger columns, and headers grow with the text.
+  - Nothing is cut off. "Show More" appears only when the text really is truncated, because it's measured, not guessed.
+- **Reduce Motion**: the stretchy header stays still when it's on.
+- **Contrast**: text over artwork always sits on a dark gradient, in light and dark mode.
+- **Pointer and keyboard**: hover effects on iPad, Mac and Vision Pro, plus menu commands on Mac.
+- **Verified**: a UI test runs Apple's `performAccessibilityAudit()` on the main screens on every run.
+
+## ☁️ iCloud sync that never gets in the way
+
+Favorites are stored with **SwiftData** and synced through **CloudKit** to every device on the same Apple Account, Apple Watch included. Changes from other devices appear live, without a refresh.
+
+If iCloud isn't available, the app quietly falls back instead of failing:
+
+| Situation | Where favorites live |
+| --- | --- |
+| Signed in to iCloud, built with the capability | iCloud, on every device |
+| No iCloud account or no capability | This device |
+| The store can't be opened | Memory, for this session |
+
+Settings shows which one is active. The app checks the entitlement before it touches CloudKit, so builds without an Apple developer team still run.
+
+## 🌍 Localization
+
+- **English and Turkish**, all 133 strings in one **String Catalog**, including the onboarding, tips and accessibility labels.
+- **Movie data follows your language too**: titles, overviews and genres are requested from TMDB in the app's language.
+- **Each app can have its own language.** Settings → Language opens the system page for MovieFinder's language.
+- **Dates, runtimes, ratings and lists format themselves**: *"8.1"* in English becomes *"8,1"* in Turkish, and *"2 hr, 46 min"* becomes *"2 sa. 46 dk."*.
+- **No glued-together sentences**: every phrase is translated as a whole, so grammar works in both languages.
+- A UI test launches the whole app in Turkish to keep it that way.
+
+## 🧑‍💻 Built with modern Swift
+
+| | |
+| --- | --- |
+| **Swift 6** | Strict data-race safety, main actor by default, `nonisolated` and `@concurrent` only where work belongs in the background |
+| **MV architecture** | `@Observable` stores in the environment and no view models. [Compared with MVVM and TCA](Docs/MovieFinder-Gelistirici-Rehberi.html#arch-compare) |
+| **Everything injectable** | Networking, storage, images, cache, credentials and screen capture sit behind protocols, with `.live()`, `.mock()`, `.preview` and `.uiTesting` setups |
+| **async/await + Combine** | async/await for requests, Combine where it shines: search debounce and merging iCloud changes |
+| **Actors** | Image pipeline with ImageIO downsampling and a byte-limited memory cache |
+| **HTTP caching** | `URLCache` with ETag revalidation, so unchanged data isn't downloaded again, and an offline fallback |
+| **Security** | API key in the Keychain, never in source control |
+| **SwiftUI, current APIs** | `Tab`/`TabSection` with `.sidebarAdaptable`, zoom transitions, `@Entry`, `PreviewModifier`, `onGeometryChange`, `backgroundExtensionEffect`, TipKit |
+| **Zero dependencies** | Only Apple frameworks |
+
+## ✅ Quality
+
+- **66 unit tests** (Swift Testing): decoding, caching, networking, stores, favorites, onboarding.
+- **12 UI tests** (XCTest), running on sample data with no network: browse, details, cast, search, favorites, settings, report a problem, welcome flow, Turkish, and the accessibility audit.
+- **Previews everywhere**: every screen has `#Preview`s that run offline on sample data.
+- **Report a Problem** collects the app version, OS and a readable device model (*"iPhone17,5 (iPhone 16e)"*), plus an optional screenshot. Everything that will be sent is shown first.
 
 ## Get started
 
@@ -86,30 +160,15 @@ The app checks, in order: `TMDB_API_KEY` environment variable → Keychain → `
 </details>
 
 <details>
-<summary><b>iCloud sync</b></summary>
+<summary><b>Using your own iCloud container</b></summary>
 
-Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder` and fall back automatically:
-
-| Situation | Storage |
-| --- | --- |
-| Signed in to iCloud, built with the capability | iCloud |
-| No iCloud account or capability | This device |
-| Store can't be opened | Memory, for this session |
-
-For another team, change the bundle identifiers and the container in `Config/MovieFinder.entitlements` and `AppDependencies.iCloudContainer`. To build without iCloud, remove `CODE_SIGN_ENTITLEMENTS` and the `ICLOUD_SYNC` condition.
+Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. For another team, change the bundle identifiers and the container in `Config/MovieFinder.entitlements` and `AppDependencies.iCloudContainer`. To build without iCloud, remove `CODE_SIGN_ENTITLEMENTS` and the `ICLOUD_SYNC` condition.
 </details>
 
 <details>
-<summary><b>Under the hood</b></summary>
+<summary><b>Developer guide</b></summary>
 
-- **MV architecture**: `@Observable` stores in the environment, with no view models
-- **Everything injectable**: protocols for networking, storage, images, cache, screen capture and credentials, with `.live()`, `.mock()` and `.uiTesting` setups
-- **Swift 6**: main actor by default, with `@concurrent` for decoding
-- **Combine where it shines**: search debounce, iCloud change merging
-- **HTTP caching**: ETag revalidation, offline fallback, and a cost-limited image memory cache
-- **SwiftData + CloudKit**, String Catalogs, Liquid Glass, zoom transitions
-
-The full story of every concept and decision, with alternatives, is in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish).
+Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 74 Swift files.
 </details>
 
 <details>
