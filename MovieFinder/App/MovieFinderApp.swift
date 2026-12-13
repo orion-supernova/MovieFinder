@@ -19,9 +19,11 @@ struct MovieFinderApp: App {
 
         #if os(macOS)
         Settings {
-            APIKeyView()
-                .environment(model)
-                .frame(width: 480)
+            NavigationStack {
+                SettingsView(showsDoneButton: false)
+            }
+            .environment(model)
+            .frame(width: 500, height: 560)
         }
         #endif
     }

@@ -20,6 +20,13 @@ nonisolated struct Endpoint: Hashable, Sendable {
         )
     }
 
+    static func person(_ id: Person.ID) -> Endpoint {
+        Endpoint(
+            path: "person/\(id)",
+            queryItems: [URLQueryItem(name: "append_to_response", value: "movie_credits")]
+        )
+    }
+
     static func search(_ query: String, page: Int) -> Endpoint {
         Endpoint(
             path: "search/movie",

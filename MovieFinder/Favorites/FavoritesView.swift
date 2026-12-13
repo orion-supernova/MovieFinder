@@ -33,6 +33,7 @@ struct FavoritesView: View {
             }
             .navigationTitle("Favorites")
             .movieDestinations()
+            .settingsToolbarButton()
         }
         .accessibilityIdentifier("favorites")
     }

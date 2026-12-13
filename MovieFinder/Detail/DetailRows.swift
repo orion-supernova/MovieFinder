@@ -11,7 +11,13 @@ struct CastRow: View {
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 16) {
                     ForEach(cast.prefix(20)) { member in
-                        CastCard(member: member)
+                        NavigationLink(value: member) {
+                            CastCard(member: member)
+                        }
+                        .buttonStyle(.plain)
+                        #if os(iOS) || os(visionOS)
+                        .hoverEffect(.highlight)
+                        #endif
                     }
                 }
             }
@@ -26,17 +32,7 @@ private struct CastCard: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            RemoteImage(url: TMDBImage.url(for: member.profilePath, size: .profile), maxPixelSize: 240) {
-                Circle()
-                    .fill(.fill.tertiary)
-                    .overlay {
-                        Text(member.name.initials)
-                            .font(.title3.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                    }
-            }
-            .frame(width: 80, height: 80)
-            .clipShape(.circle)
+            ProfileImage(name: member.name, path: member.profilePath, size: 80)
 
             VStack(spacing: 2) {
                 Text(member.name)
@@ -49,7 +45,10 @@ private struct CastCard: View {
             .multilineTextAlignment(.center)
         }
         .frame(width: 92)
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
+        .accessibilityHint("Shows movies with \(member.name)")
+        .accessibilityIdentifier("cast.\(member.id)")
     }
 }
 

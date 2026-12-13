@@ -8,42 +8,51 @@ nonisolated protocol ImageLoading: Sendable {
 
 nonisolated enum ImageLoadingError: Error {
     case undecodable
+    case badResponse
 }
 
 actor ImagePipeline: ImageLoading {
     static let shared = ImagePipeline()
 
     private let transport: any HTTPTransport
-    private let cache = NSCache<NSString, CGImage>()
+    private let memory = NSCache<NSString, CGImage>()
     private var inFlight: [String: Task<CGImage, any Error>] = [:]
 
-    init(transport: any HTTPTransport = URLSession(configuration: .imageCaching), countLimit: Int = 300) {
+    init(transport: any HTTPTransport = URLSession.images, memoryLimitMegabytes: Int = 120) {
         self.transport = transport
-        cache.countLimit = countLimit
+        memory.totalCostLimit = memoryLimitMegabytes * 1024 * 1024
     }
 
     func image(for url: URL, maxPixelSize: Int) async throws -> CGImage {
-        let key = "\(url.absoluteString)#\(maxPixelSize)"
-        if let cached = cache.object(forKey: key as NSString) {
+        let key = "\(url.absoluteString)#\(maxPixelSize)" as NSString
+        if let cached = memory.object(forKey: key) {
             return cached
         }
-        if let task = inFlight[key] {
-            return try await task.value
+        if let running = inFlight[key as String] {
+            return try await running.value
         }
 
         let task = Task { [transport] in
-            let (data, _) = try await transport.send(URLRequest(url: url))
-            return try Self.downsample(data, maxPixelSize: maxPixelSize)
+            let (data, response) = try await transport.sendPreferringCacheWhenOffline(URLRequest(url: url))
+            if let status = (response as? HTTPURLResponse)?.statusCode, !(200..<300).contains(status) {
+                throw ImageLoadingError.badResponse
+            }
+            return try await Self.decode(data, maxPixelSize: maxPixelSize)
         }
-        inFlight[key] = task
-        defer { inFlight[key] = nil }
+        inFlight[key as String] = task
+        defer { inFlight[key as String] = nil }
 
         let image = try await task.value
-        cache.setObject(image, forKey: key as NSString)
+        memory.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
         return image
     }
 
-    private static func downsample(_ data: Data, maxPixelSize: Int) throws -> CGImage {
+    func removeAllFromMemory() {
+        memory.removeAllObjects()
+    }
+
+    @concurrent
+    private static func decode(_ data: Data, maxPixelSize: Int) async throws -> CGImage {
         let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
         guard let source = CGImageSourceCreateWithData(data as CFData, sourceOptions) else {
             throw ImageLoadingError.undecodable
@@ -64,14 +73,5 @@ actor ImagePipeline: ImageLoading {
 nonisolated struct PlaceholderImageLoader: ImageLoading {
     func image(for url: URL, maxPixelSize: Int) async throws -> CGImage {
         throw ImageLoadingError.undecodable
-    }
-}
-
-nonisolated extension URLSessionConfiguration {
-    static var imageCaching: URLSessionConfiguration {
-        let configuration = URLSessionConfiguration.default
-        configuration.urlCache = URLCache(memoryCapacity: 32 * 1024 * 1024, diskCapacity: 256 * 1024 * 1024)
-        configuration.requestCachePolicy = .returnCacheDataElseLoad
-        return configuration
     }
 }

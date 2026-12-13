@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FavoriteButton: View {
     let movie: Movie
+    var isCompact = false
 
     @Environment(FavoritesStore.self) private var favorites
 
@@ -13,21 +14,32 @@ struct FavoriteButton: View {
                 favorites.toggle(movie)
             }
         } label: {
-            Label(
-                isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                systemImage: isFavorite ? "heart.fill" : "heart"
-            )
-            .contentTransition(.symbolEffect(.replace))
+            Label(title(isFavorite: isFavorite), systemImage: isFavorite ? "heart.fill" : "heart")
+                .contentTransition(.symbolEffect(.replace))
+                .lineLimit(1)
         }
         .symbolEffect(.bounce, value: isFavorite)
         .sensoryFeedback(isFavorite ? .success : .selection, trigger: isFavorite)
         .accessibilityIdentifier("favoriteButton")
-        .accessibilityValue(isFavorite ? Text("Favorite") : Text("Not favorite"))
+        .accessibilityLabel(isFavorite ? Text("Remove from Favorites") : Text("Add to Favorites"))
+    }
+
+    private func title(isFavorite: Bool) -> LocalizedStringKey {
+        switch (isCompact, isFavorite) {
+        case (true, true): "Favorited"
+        case (true, false): "Favorite"
+        case (false, true): "Remove from Favorites"
+        case (false, false): "Add to Favorites"
+        }
     }
 }
 
 #Preview(traits: .mockData) {
-    FavoriteButton(movie: SampleData.movies[6])
-        .buttonStyle(.borderedProminent)
-        .padding()
+    VStack(spacing: 16) {
+        FavoriteButton(movie: SampleData.movies[6], isCompact: true)
+            .glassProminentButtonStyle()
+            .controlSize(.large)
+        FavoriteButton(movie: SampleData.movies[6])
+    }
+    .padding()
 }

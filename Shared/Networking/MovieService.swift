@@ -5,6 +5,7 @@ nonisolated protocol MovieService: Sendable {
     func movies(in category: MovieCategory, page: Int) async throws -> Page<Movie>
     func details(for id: Movie.ID) async throws -> MovieDetail
     func search(_ query: String, page: Int) async throws -> Page<Movie>
+    func person(for id: Person.ID) async throws -> Person
 }
 
 nonisolated protocol HTTPTransport: Sendable {
@@ -18,7 +19,7 @@ extension URLSession: HTTPTransport {
 }
 
 nonisolated struct TMDBMovieService: MovieService {
-    var transport: any HTTPTransport = URLSession.shared
+    var transport: any HTTPTransport = URLSession.api
     var credentials: any CredentialProviding = CredentialChain.standard
     var language: String = Locale.preferredLanguages.first ?? "en-US"
 
@@ -38,7 +39,12 @@ nonisolated struct TMDBMovieService: MovieService {
         try await send(.search(query, page: page))
     }
 
-    private func send<Response: Decodable>(_ endpoint: Endpoint) async throws -> Response {
+    func person(for id: Person.ID) async throws -> Person {
+        try await send(.person(id))
+    }
+
+    @concurrent
+    private func send<Response: Decodable & Sendable>(_ endpoint: Endpoint) async throws -> Response {
         guard let credential = credentials.credential() else {
             throw TMDBError.missingCredential
         }
@@ -47,7 +53,7 @@ nonisolated struct TMDBMovieService: MovieService {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await transport.send(request)
+            (data, response) = try await transport.sendPreferringCacheWhenOffline(request)
         } catch {
             throw TMDBError(error)
         }

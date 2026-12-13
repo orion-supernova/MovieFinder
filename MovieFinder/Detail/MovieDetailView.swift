@@ -174,7 +174,7 @@ private struct DetailActions: View {
     var body: some View {
         GlassGroup {
             HStack(spacing: 12) {
-                FavoriteButton(movie: movie)
+                FavoriteButton(movie: movie, isCompact: true)
                     .glassProminentButtonStyle()
                     .tint(favorites.isFavorite(movie.id) ? .pink : .accentColor)
                     .controlSize(.large)

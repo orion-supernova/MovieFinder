@@ -14,6 +14,9 @@ struct HeroCarousel: View {
                     }
                     .buttonStyle(.plain)
                     .movieTransitionSource(movie)
+                    .contextMenu {
+                        FavoriteButton(movie: movie)
+                    }
                     .containerRelativeFrame(.horizontal) { length, _ in
                         length > 700 ? (length - spacing) / 2 : length
                     }

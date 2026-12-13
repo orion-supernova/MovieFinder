@@ -4,7 +4,7 @@ struct ErrorStateView: View {
     let error: TMDBError
     let retry: () async -> Void
 
-    @Environment(\.presentAPIKeyEntry) private var presentAPIKeyEntry
+    @Environment(\.presentSheet) private var presentSheet
 
     var body: some View {
         ContentUnavailableView {
@@ -18,7 +18,7 @@ struct ErrorStateView: View {
         } actions: {
             if error.needsCredential {
                 Button("Add API Key") {
-                    presentAPIKeyEntry()
+                    presentSheet(.apiKey)
                 }
                 .glassProminentButtonStyle()
                 .accessibilityIdentifier("addAPIKeyButton")

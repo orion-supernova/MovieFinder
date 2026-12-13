@@ -16,8 +16,10 @@ A movie browser for iPhone, iPad, Mac, Apple Vision Pro and Apple Watch, powered
 
 - **Trending, Popular and Top Rated** feeds with a hero carousel and infinite scrolling
 - **Movie details** with a stretchy backdrop, cast, trailer and similar movies
+- **Actor pages**: tap anyone in the cast to see their biography and filmography
 - **Search** with live, debounced results
 - **Favorites** stored with SwiftData and synced through iCloud when it's available
+- **Settings** with your API key, cache size and a Clear Cache button (gear button on iPhone and iPad, ⌘, on the Mac)
 - **One codebase** for iOS, iPadOS, macOS and visionOS, plus a watchOS app
 - Liquid Glass, zoom transitions, sidebar on iPad and Mac, keyboard shortcuts, Dynamic Type and VoiceOver
 
@@ -104,10 +106,11 @@ Config/               Secrets template and entitlements
 
 MovieFinder follows the **MV** pattern. Views read `@Observable` stores straight from the environment, with no view models in between.
 
-- **Stores**: `CatalogStore` and `MovieFeed`, `MovieDetailStore`, `FavoritesStore`, `SearchStore` and `CredentialsStore` own state and logic. `AppModel` creates them and injects them all.
-- **Dependencies**: every outside dependency sits behind a protocol: `MovieService`, `HTTPTransport`, `CredentialProviding`, `FavoritesRepository` and `ImageLoading`. `AppDependencies` provides `.live()`, `.mock()`, `.preview` and `.uiTesting`.
+- **Stores**: `CatalogStore` and `MovieFeed`, `MovieDetailStore` and `PersonStore` (both built on one generic `ResourceStore`), `FavoritesStore`, `SearchStore`, `CredentialsStore` and `StorageStore` own state and logic. `AppModel` creates them and injects them all.
+- **Dependencies**: every outside dependency sits behind a protocol: `MovieService`, `HTTPTransport`, `CredentialProviding`, `FavoritesRepository`, `ImageLoading` and `CacheManaging`. `AppDependencies` provides `.live()`, `.mock()`, `.preview` and `.uiTesting`.
 - **Concurrency**: Swift 6 with main-actor isolation by default. Networking uses async/await.
 - **Combine**: used where values arrive over time. Search debouncing, merging local and iCloud changes, and credential updates.
+- **Caching**: TMDB sends proper HTTP cache headers, so the app relies on them. Movie data and images each get their own disk cache (100 MB and 500 MB). Fresh responses come straight from disk. Stale ones are revalidated with ETag or Last-Modified, so nothing is downloaded again unless it changed on the server. When you're offline, the last cached copy is shown. Decoded images live in a memory cache with a size limit, and duplicate requests for the same image are merged into one.
 - **Previews**: every preview runs offline with sample data through the `.mockData` preview trait.
 
 ## Tests

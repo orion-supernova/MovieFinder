@@ -60,6 +60,27 @@ nonisolated enum SampleData {
         )
     }
 
+    static func person(for id: Person.ID) -> Person? {
+        guard let member = cast.first(where: { $0.id == id }) else { return nil }
+        let credits = movies.enumerated()
+            .filter { $0.offset % 3 == id % 3 }
+            .map { PersonCredit(movie: $0.element, character: member.character, popularity: $0.element.voteAverage) }
+        return Person(
+            id: member.id,
+            name: member.name,
+            biography: "\(member.name) is an award-winning actor known for quiet, precise performances. They began on stage before moving to film, and have since worked with some of the most celebrated directors of their generation.",
+            birthday: try? Date("1984-04-12", strategy: Date.ISO8601FormatStyle(timeZone: .gmt).year().month().day()),
+            placeOfBirth: "Lisbon, Portugal",
+            profilePath: member.profilePath,
+            knownForDepartment: "Acting",
+            credits: credits
+        )
+    }
+
+    static var person: Person {
+        person(for: cast[0].id)!
+    }
+
     static var detail: MovieDetail {
         detail(for: movies[0].id)!
     }

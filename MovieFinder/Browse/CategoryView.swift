@@ -10,6 +10,7 @@ struct CategoryView: View {
             FeedView(feed: catalog.feed(for: category))
                 .navigationTitle(Text(category.title))
                 .movieDestinations()
+                .settingsToolbarButton()
         }
     }
 }
