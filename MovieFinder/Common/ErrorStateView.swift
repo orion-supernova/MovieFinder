@@ -5,6 +5,7 @@ struct ErrorStateView: View {
     let retry: () async -> Void
 
     @Environment(\.presentSheet) private var presentSheet
+    @State private var attempts = 0
 
     var body: some View {
         ContentUnavailableView {
@@ -12,6 +13,7 @@ struct ErrorStateView: View {
                 Text(error.title)
             } icon: {
                 Image(systemName: error.systemImage)
+                    .symbolEffect(.wiggle, value: attempts)
             }
         } description: {
             Text(error.message)
@@ -23,8 +25,12 @@ struct ErrorStateView: View {
                 .glassProminentButtonStyle()
                 .accessibilityIdentifier("addAPIKeyButton")
             } else {
-                Button("Try Again") {
+                Button {
+                    attempts += 1
                     Task { await retry() }
+                } label: {
+                    Label("Try Again", systemImage: "arrow.clockwise")
+                        .symbolEffect(.rotate, value: attempts)
                 }
                 .glassButtonStyle()
             }

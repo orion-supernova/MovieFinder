@@ -29,6 +29,7 @@ struct HeroCarousel: View {
                 }
             }
             .scrollTargetLayout()
+            .tipHint(movies.isEmpty ? nil : swipeTip, style: .swipe)
         }
         .contentMargins(.horizontal, 20, for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)

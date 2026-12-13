@@ -32,6 +32,7 @@ struct PosterGrid: View {
                 }
                 .favoriteAccessibilityAction(movie)
                 .popoverTip(showsFavoriteTip && movie.id == movies.first?.id ? FavoriteHoldTip() : nil, arrowEdge: .top)
+                .tipHint(showsFavoriteTip && movie.id == movies.first?.id ? FavoriteHoldTip() : nil, style: .press)
                 .onAppear {
                     onAppear?(movie)
                 }

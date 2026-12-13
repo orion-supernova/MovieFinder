@@ -7,6 +7,8 @@ struct WelcomeView: View {
     @State private var key = ""
     @State private var needsKey = false
     @State private var isInvalidFormat = false
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -33,6 +35,9 @@ struct WelcomeView: View {
         .interactiveDismissDisabled()
         .onAppear {
             needsKey = !credentials.isConfigured
+            withAnimation(.smooth(duration: 0.6)) {
+                appeared = true
+            }
         }
     }
 
@@ -41,6 +46,7 @@ struct WelcomeView: View {
             Image(systemName: "popcorn.fill")
                 .font(.system(size: 64))
                 .foregroundStyle(.linearGradient(colors: [.pink, .orange], startPoint: .topLeading, endPoint: .bottomTrailing))
+                .symbolEffect(.bounce.up, options: .nonRepeating.speed(0.8), value: appeared)
                 .accessibilityHidden(true)
             Text("Welcome to MovieFinder")
                 .font(.largeTitle.bold())
@@ -53,18 +59,27 @@ struct WelcomeView: View {
     private var features: some View {
         VStack(alignment: .leading, spacing: 24) {
             FeatureRow(
+                index: 0,
+                isVisible: appeared,
+                reduceMotion: reduceMotion,
                 systemImage: "flame",
                 color: .orange,
                 title: "Discover What's Trending",
                 message: "Trending, popular and top rated movies, fresh every day."
             )
             FeatureRow(
+                index: 1,
+                isVisible: appeared,
+                reduceMotion: reduceMotion,
                 systemImage: "person.2",
                 color: .blue,
                 title: "Explore the Cast",
                 message: "Tap any actor to see their biography and movies."
             )
             FeatureRow(
+                index: 2,
+                isVisible: appeared,
+                reduceMotion: reduceMotion,
                 systemImage: "heart",
                 color: .pink,
                 title: "Keep Your Favorites",
@@ -169,6 +184,9 @@ struct WelcomeView: View {
 }
 
 private struct FeatureRow: View {
+    let index: Int
+    let isVisible: Bool
+    let reduceMotion: Bool
     let systemImage: String
     let color: Color
     let title: LocalizedStringResource
@@ -191,6 +209,9 @@ private struct FeatureRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .opacity(isVisible ? 1 : 0)
+        .offset(y: isVisible || reduceMotion ? 0 : 16)
+        .animation(.smooth(duration: 0.5).delay(0.15 + Double(index) * 0.1), value: isVisible)
     }
 }
 
