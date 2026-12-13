@@ -6,8 +6,9 @@ struct WatchRootView: View {
             WatchFeedView(category: .trending)
             WatchFeedView(category: .topRated)
             WatchFavoritesView()
+            WatchSearchView()
         }
-        .tabViewStyle(.verticalPage)
+        .tabViewStyle(.page)
     }
 }
 

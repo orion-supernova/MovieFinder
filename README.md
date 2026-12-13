@@ -35,7 +35,6 @@
 
 <p align="center">
   <img src="Docs/Images/watch-trending.png" width="190" alt="Trending on Apple Watch">
-  &nbsp;&nbsp;
   <img src="Docs/Images/watch-detail.png" width="190" alt="Movie on Apple Watch">
 </p>
 
@@ -66,7 +65,7 @@
 | 🗂 **iPad** | The same tabs become a sidebar with sections, posters reflow to any window size |
 | 💻 **Mac** | Native sidebar, full-bleed artwork under the toolbar, ⌘R to refresh, a real Settings window, **Help → Report a Problem…** |
 | 🥽 **Vision Pro** | Glass windows with hover highlights on every poster and button |
-| ⌚️ **Apple Watch** | A standalone app: swipe between Trending and Favorites, favorite right from your wrist |
+| ⌚️ **Apple Watch** | A standalone app: swipe between Trending, Top Rated, Favorites and Search. Search by voice with dictation, and favorite right from your wrist |
 
 Liquid Glass buttons are used where the system offers them, with a matching fallback where it doesn't.
 
@@ -168,7 +167,7 @@ Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. For a
 <details>
 <summary><b>Developer guide</b></summary>
 
-Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 74 Swift files.
+Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 75 Swift files.
 </details>
 
 <details>

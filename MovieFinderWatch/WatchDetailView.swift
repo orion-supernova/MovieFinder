@@ -12,26 +12,25 @@ struct WatchDetailView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                PosterView(movie: movie, cornerRadius: 10)
-                    .frame(maxWidth: 110)
-                    .frame(maxWidth: .infinity)
+                HStack(alignment: .top, spacing: 10) {
+                    PosterView(movie: movie, cornerRadius: 8)
+                        .frame(width: 64)
 
-                Text(movie.title)
-                    .font(.headline)
-
-                HStack(spacing: 6) {
-                    if let year = movie.releaseYear {
-                        Text(year, format: .number.grouping(.never))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(movie.title)
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                            .lineLimit(3)
+                        Text(facts(runtime: detail?.runtime))
+                        if movie.hasRating {
+                            RatingLabel(rating: movie.voteAverage)
+                        }
                     }
-                    if let runtime = detail?.runtime {
-                        Text(Duration.seconds(runtime * 60), format: .units(allowed: [.hours, .minutes], width: .narrow))
-                    }
-                    if movie.hasRating {
-                        RatingLabel(rating: movie.voteAverage)
-                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .combine)
 
                 Button {
                     favorites.toggle(detail?.movie ?? movie)
@@ -47,11 +46,22 @@ struct WatchDetailView: View {
                         .font(.footnote)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .navigationTitle(movie.title)
         .task {
             await store.load(movie.id)
         }
+    }
+
+    private func facts(runtime: Int?) -> String {
+        var parts: [String] = []
+        if let year = movie.releaseYear {
+            parts.append(year.formatted(.number.grouping(.never)))
+        }
+        if let runtime {
+            parts.append(Duration.seconds(runtime * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow)))
+        }
+        return parts.joined(separator: " · ")
     }
 }
 
