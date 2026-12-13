@@ -197,6 +197,16 @@
         }
       }
     },
+    "Checking iCloud…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud denetleniyor…"
+          }
+        }
+      }
+    },
     "Choose a language just for this app in system settings. Tips come back the next time you open the app." : {
       "localizations" : {
         "tr" : {
@@ -367,12 +377,42 @@
         }
       }
     },
+    "Favorites can't be saved right now and will be gone when you quit." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler şu anda kaydedilemiyor ve uygulamadan çıkınca kaybolacak."
+          }
+        }
+      }
+    },
+    "Favorites stay up to date on all your devices." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler tüm aygıtlarınızda güncel kalır."
+          }
+        }
+      }
+    },
     "Favorites Sync" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favori Eşzamanlama"
+          }
+        }
+      }
+    },
+    "Favorites sync when you're back online." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler yeniden çevrimiçi olduğunuzda eşzamanlanır."
           }
         }
       }
@@ -397,6 +437,16 @@
         }
       }
     },
+    "Free up iCloud storage to keep syncing. New favorites are saved on this device until then." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlamaya devam etmek için iCloud'da yer açın. O zamana kadar yeni favoriler bu aygıtta saklanır."
+          }
+        }
+      }
+    },
     "General" : {
       "localizations" : {
         "tr" : {
@@ -413,6 +463,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ücretsiz API Anahtarı Alın"
+          }
+        }
+      }
+    },
+    "iCloud is limited on this device, so favorites are saved here only." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta iCloud kısıtlı, bu yüzden favoriler yalnızca burada saklanır."
+          }
+        }
+      }
+    },
+    "iCloud Is Off" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kapalı"
+          }
+        }
+      }
+    },
+    "iCloud Is Restricted" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kısıtlı"
+          }
+        }
+      }
+    },
+    "iCloud Is Unavailable" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kullanılamıyor"
+          }
+        }
+      }
+    },
+    "iCloud Storage Is Full" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Saklama Alanı Dolu"
           }
         }
       }
@@ -483,6 +583,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dil"
+          }
+        }
+      }
+    },
+    "Last synced %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son eşzamanlama: %@"
           }
         }
       }
@@ -633,6 +743,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mail’i Aç"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar'ı Aç"
           }
         }
       }
@@ -917,6 +1037,16 @@
         }
       }
     },
+    "Sign in to iCloud to sync favorites across your devices. Until then, they're saved on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorileri aygıtlarınız arasında eşzamanlamak için iCloud'a giriş yapın. O zamana kadar bu aygıtta saklanırlar."
+          }
+        }
+      }
+    },
     "Slow Down" : {
       "localizations" : {
         "tr" : {
@@ -943,6 +1073,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir Sorun Oluştu"
+          }
+        }
+      }
+    },
+    "Something went wrong while syncing. Your favorites are safe on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlama sırasında bir sorun oluştu. Favorileriniz bu aygıtta güvende."
           }
         }
       }
@@ -997,12 +1137,32 @@
         }
       }
     },
+    "Sync Paused" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlama Duraklatıldı"
+          }
+        }
+      }
+    },
     "Syncing with iCloud" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud ile eşzamanlanıyor"
+          }
+        }
+      }
+    },
+    "Syncing with iCloud…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ile eşzamanlanıyor…"
           }
         }
       }
@@ -1133,6 +1293,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır."
+          }
+        }
+      }
+    },
+    "This version of the app doesn't sync with iCloud." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın bu sürümü iCloud ile eşzamanlanmıyor."
           }
         }
       }
@@ -1277,6 +1447,16 @@
         }
       }
     },
+    "Waiting for Network" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ Bekleniyor"
+          }
+        }
+      }
+    },
     "Welcome to MovieFinder" : {
       "localizations" : {
         "tr" : {
@@ -1333,6 +1513,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çevrimdışısınız"
+          }
+        }
+      }
+    },
+    "Your Apple Account needs attention. Check iCloud in Settings. Until then, favorites are saved on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Hesabınızın ilgilenmeniz gereken bir durumu var. Ayarlar'da iCloud'u kontrol edin. O zamana kadar favoriler bu aygıtta saklanır."
           }
         }
       }

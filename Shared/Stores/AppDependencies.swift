@@ -9,7 +9,8 @@ struct AppDependencies {
     var favoritesRepository: any FavoritesRepository
     var syncStatus: SyncStatus
     var searchDebouncer: QueryDebouncer
-    var persistence: PersistenceController?
+    var cloudSync: CloudSyncService?
+    var openFavoritesStorage: (SyncStatus) -> FavoritesStorage? = { _ in nil }
     var screenCapture: any ScreenCapturing = SystemScreenCapture()
     var defaults: UserDefaults = .standard
     var showsWelcome: Bool?
@@ -22,18 +23,21 @@ extension AppDependencies {
 
     static func live(_ process: ProcessInfo = .processInfo) -> AppDependencies {
         #if ICLOUD_SYNC
-        var mode = PersistenceController.Mode.automatic(cloudContainer: iCloudContainer)
+        var cloudContainer: String? = iCloudContainer
         #else
-        var mode = PersistenceController.Mode.automatic(cloudContainer: nil)
+        var cloudContainer: String? = nil
         #endif
+        var mode = PersistenceController.Mode.automatic(cloudContainer: cloudContainer)
         #if DEBUG
         if process.arguments.contains("-showcase") {
             mode = .inMemory
+            cloudContainer = nil
         }
         #endif
         let persistence = PersistenceController.make(mode)
         let keychain = KeychainCredentialStore()
         let resolver = CredentialChain(providers: [EnvironmentCredentialProvider(), keychain, BundleCredentialProvider()])
+        let syncContainer = cloudContainer.flatMap { CloudAvailability.hasCloudKitEntitlement(for: $0) ? $0 : nil }
         return AppDependencies(
             movieService: TMDBMovieService(credentials: resolver),
             imageLoader: ImagePipeline.shared,
@@ -43,7 +47,15 @@ extension AppDependencies {
             favoritesRepository: SwiftDataFavoritesRepository(container: persistence.container),
             syncStatus: persistence.syncStatus,
             searchDebouncer: .debounce(),
-            persistence: persistence
+            cloudSync: syncContainer.map { CloudSyncService.live(containerIdentifier: $0) },
+            openFavoritesStorage: { status in
+                let controller: PersistenceController? = switch status {
+                case .iCloud: syncContainer.flatMap { PersistenceController.iCloud($0) }
+                case .local: PersistenceController.device()
+                case .temporary: nil
+                }
+                return controller.map { FavoritesStorage(repository: SwiftDataFavoritesRepository(container: $0.container), status: $0.syncStatus) }
+            }
         )
     }
 
@@ -62,7 +74,6 @@ extension AppDependencies {
             favoritesRepository: InMemoryFavoritesRepository(favorites),
             syncStatus: .temporary,
             searchDebouncer: .immediate,
-            persistence: nil,
             screenCapture: StubScreenCapture(),
             defaults: UserDefaults(suiteName: "MovieFinder.mock.\(UUID().uuidString)") ?? .standard,
             showsWelcome: false

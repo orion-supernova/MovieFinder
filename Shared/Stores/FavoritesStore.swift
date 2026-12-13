@@ -7,9 +7,9 @@ import OSLog
 final class FavoritesStore {
     private(set) var movies: [Movie] = []
     private(set) var ids: Set<Movie.ID> = []
-    let syncStatus: SyncStatus
+    private(set) var syncStatus: SyncStatus
 
-    @ObservationIgnored private let repository: any FavoritesRepository
+    @ObservationIgnored private var repository: any FavoritesRepository
     @ObservationIgnored private var subscription: AnyCancellable?
     @ObservationIgnored private let logger = Logger(subsystem: "MovieFinder", category: "Favorites")
 
@@ -17,6 +17,21 @@ final class FavoritesStore {
         self.repository = repository
         self.syncStatus = syncStatus
         reload()
+        subscribe()
+    }
+
+    func move(to repository: any FavoritesRepository, status: SyncStatus) {
+        let current = movies
+        self.repository = repository
+        syncStatus = status
+        for movie in current.reversed() {
+            perform { try repository.add(movie) }
+        }
+        reload()
+        subscribe()
+    }
+
+    private func subscribe() {
         subscription = repository.changes.sink { [weak self] in
             self?.reload()
         }

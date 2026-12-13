@@ -48,7 +48,7 @@
 | 🔥 **Trending, Popular, Top Rated** | Fresh every day, with a hero carousel and endless scrolling |
 | 🎬 **Rich details** | Cast, trailers, similar movies. Tap any actor to see their films |
 | ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac, Vision Pro and Watch |
-| 👋 **A friendly first run** | One welcome screen that connects your key, then tips right where you need them |
+| 👋 **A friendly first run** | One welcome screen that connects your key, then animated tips right where you need them |
 | ⚡️ **Fast, even offline** | Smart caching only downloads what changed |
 | ♿️ **Made for everyone** | VoiceOver, Dynamic Type and Reduce Motion, checked with Apple's audit |
 | 🇹🇷 **Speaks your language** | English and Turkish, with movie info in your language |
@@ -85,7 +85,7 @@ Accessibility was part of every screen from the start, not added at the end.
   - Text grows all the way to the largest accessibility sizes.
   - Grids use fewer, larger columns, and headers grow with the text.
   - Nothing is cut off. "Show More" appears only when the text really is truncated, because it's measured, not guessed.
-- **Reduce Motion**: the stretchy header stays still when it's on.
+- **Reduce Motion**: the stretchy header stays still and tip hints don't move when it's on.
 - **Contrast**: text over artwork always sits on a dark gradient, in light and dark mode.
 - **Pointer and keyboard**: hover effects on iPad, Mac and Vision Pro, plus menu commands on Mac.
 - **Verified**: a UI test runs Apple's `performAccessibilityAudit()` on the main screens on every run.
@@ -94,15 +94,21 @@ Accessibility was part of every screen from the start, not added at the end.
 
 Favorites are stored with **SwiftData** and synced through **CloudKit** to every device on the same Apple Account, Apple Watch included. Changes from other devices appear live, without a refresh.
 
-If iCloud isn't available, the app quietly falls back instead of failing:
+- **An honest status, everywhere.** Settings and Favorites show what's really happening: *"Last synced 2 minutes ago"*, *"Syncing with iCloud…"*, or exactly why it isn't syncing. The watch shows a note in Favorites only when something needs attention.
+- **Follows your account while the app is open.** Sign in to iCloud and your device favorites move into iCloud and merge with the ones already there. Sign out and a copy stays on the device. You don't need to restart.
+- **Every problem says what to do:**
 
-| Situation | Where favorites live |
-| --- | --- |
-| Signed in to iCloud, built with the capability | iCloud, on every device |
-| No iCloud account or no capability | This device |
-| The store can't be opened | Memory, for this session |
+| Situation | What you see | What you can do |
+| --- | --- | --- |
+| Not signed in to iCloud | iCloud Is Off: favorites are saved on this device | Open Settings |
+| Apple Account needs attention | iCloud Is Unavailable | Open Settings, Try Again |
+| iCloud storage full | iCloud Storage Is Full: new favorites stay on this device | Open Settings |
+| No network | Waiting for Network: syncs when you're back online | Nothing, it resumes by itself |
+| A sync error | Sync Paused: favorites are safe on this device | Try Again |
+| Built without iCloud | Saved on This Device | |
+| The store can't be opened | Not Saved, kept in memory for this session | |
 
-Settings shows which one is active. The app checks the entitlement before it touches CloudKit, so builds without an Apple developer team still run.
+There's no "Sync Now" button, because iCloud syncs on its own schedule and offers no way to force it. Buttons appear only where they actually do something. The app checks its iCloud capability before touching CloudKit, so builds without an Apple developer team still run.
 
 ## 🌍 Localization
 
@@ -120,16 +126,17 @@ Settings shows which one is active. The app checks the entitlement before it tou
 | **Swift 6** | Strict data-race safety, main actor by default, `nonisolated` and `@concurrent` only where work belongs in the background |
 | **MV architecture** | `@Observable` stores in the environment and no view models. [Compared with MVVM and TCA](Docs/MovieFinder-Gelistirici-Rehberi.html#arch-compare) |
 | **Everything injectable** | Networking, storage, images, cache, credentials and screen capture sit behind protocols, with `.live()`, `.mock()`, `.preview` and `.uiTesting` setups |
-| **async/await + Combine** | async/await for requests, Combine where it shines: search debounce and merging iCloud changes |
+| **async/await + Combine** | async/await for requests, Combine where it shines: search debounce, iCloud changes, account and sync events |
 | **Actors** | Image pipeline with ImageIO downsampling and a byte-limited memory cache |
 | **HTTP caching** | `URLCache` with ETag revalidation, so unchanged data isn't downloaded again, and an offline fallback |
 | **Security** | API key in the Keychain, never in source control |
 | **SwiftUI, current APIs** | `Tab`/`TabSection` with `.sidebarAdaptable`, zoom transitions, `@Entry`, `PreviewModifier`, `onGeometryChange`, `backgroundExtensionEffect`, TipKit |
+| **Micro-animations** | SF Symbol effects (bounce, breathe, wiggle, rotate), keyframe hints that show how to use a tip, staggered welcome. All respect Reduce Motion |
 | **Zero dependencies** | Only Apple frameworks |
 
 ## ✅ Quality
 
-- **66 unit tests** (Swift Testing): decoding, caching, networking, stores, favorites, onboarding.
+- **75 unit tests** (Swift Testing): decoding, caching, networking, stores, favorites, iCloud sync, onboarding.
 - **12 UI tests** (XCTest), running on sample data with no network: browse, details, cast, search, favorites, settings, report a problem, welcome flow, Turkish, and the accessibility audit.
 - **Previews everywhere**: every screen has `#Preview`s that run offline on sample data.
 - **Report a Problem** collects the app version, OS and a readable device model (*"iPhone17,5 (iPhone 16e)"*), plus an optional screenshot. Everything that will be sent is shown first.
@@ -170,7 +177,7 @@ Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. For a
 <details>
 <summary><b>Developer guide</b></summary>
 
-Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 75 Swift files.
+Every concept, setting and decision in this project is explained in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish). It has simple analogies and the real code, plus alternatives with their pros and cons. It covers concurrency, SwiftUI, Combine, SwiftData and CloudKit, accessibility, localization, MV vs MVVM vs TCA, UI/UX choices, onboarding with TipKit, the app icon, and a map of all 80 Swift files.
 </details>
 
 <details>

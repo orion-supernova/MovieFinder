@@ -32,7 +32,12 @@ struct WatchSearchView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     searchLink {
-                        Label("Search Movies", systemImage: "mic.fill")
+                        Label {
+                            Text("Search Movies")
+                        } icon: {
+                            Image(systemName: "mic.fill")
+                                .symbolEffect(.breathe)
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(.pink)

@@ -8,7 +8,12 @@ struct FavoritesView: View {
             Group {
                 if favorites.movies.isEmpty {
                     ContentUnavailableView {
-                        Label("No Favorites Yet", systemImage: "heart")
+                        Label {
+                            Text("No Favorites Yet")
+                        } icon: {
+                            Image(systemName: "heart")
+                                .symbolEffect(.breathe)
+                        }
                     } description: {
                         Text("Movies you love will appear here. Tap the heart on any movie to save it.")
                     }
@@ -22,15 +27,13 @@ struct FavoritesView: View {
 
                             PosterGrid(movies: favorites.movies)
 
-                            Label {
-                                Text(favorites.syncStatus.title)
-                            } icon: {
-                                Image(systemName: favorites.syncStatus.systemImage)
-                            }
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityIdentifier("syncStatus")
+                            CloudSyncStatusView()
+                                .font(.subheadline)
+                                .padding(16)
+                                .frame(maxWidth: 520, alignment: .leading)
+                                .background(.fill.quaternary, in: .rect(cornerRadius: 16))
+                                .frame(maxWidth: .infinity)
+                                .padding(.horizontal, 20)
                         }
                         .padding(.vertical)
                     }
