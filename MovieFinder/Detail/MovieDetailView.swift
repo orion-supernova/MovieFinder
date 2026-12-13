@@ -97,6 +97,7 @@ private struct DetailHeader: View {
                     .scaleEffect(offset > 0 ? 1 + offset / height : 1, anchor: .bottom)
                     .offset(y: offset > 0 ? 0 : -offset / 3)
             }
+            .clipShape(OpenTopRectangle())
             .overlay {
                 LinearGradient(
                     stops: [
@@ -196,6 +197,12 @@ private struct MetadataLine: View {
             parts.append(String(localized: "Rated \(movie.voteAverage, format: .number.precision(.fractionLength(1))) out of 10"))
         }
         return parts.formatted(.list(type: .and, width: .narrow))
+    }
+}
+
+nonisolated private struct OpenTopRectangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: rect.minX, y: rect.minY - 10_000, width: rect.width, height: rect.height + 10_000))
     }
 }
 
