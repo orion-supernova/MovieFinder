@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(StorageStore.self) private var storage
     @Environment(FavoritesStore.self) private var favorites
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     @State private var isConfirmingClear = false
 
@@ -23,6 +24,24 @@ struct SettingsView: View {
                     }
                 }
                 .accessibilityIdentifier("settings.apiKey")
+            }
+
+            Section {
+                Button {
+                    openURL(.languageSettings)
+                } label: {
+                    LabeledContent {
+                        Text(Bundle.main.currentLanguageName)
+                    } label: {
+                        Label("Language", systemImage: "globe")
+                    }
+                }
+                .foregroundStyle(.primary)
+                .accessibilityIdentifier("settings.language")
+            } header: {
+                Text("General")
+            } footer: {
+                Text("Opens system settings, where you can choose a language just for this app.")
             }
 
             Section {
@@ -107,7 +126,22 @@ struct SettingsView: View {
     }
 }
 
+extension URL {
+    static var languageSettings: URL {
+        #if os(macOS)
+        URL(string: "x-apple.systempreferences:com.apple.Localization-Settings.extension")!
+        #else
+        URL(string: UIApplication.openSettingsURLString)!
+        #endif
+    }
+}
+
 extension Bundle {
+    var currentLanguageName: String {
+        let code = preferredLocalizations.first ?? "en"
+        return Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
+    }
+
     var displayVersion: String {
         let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let build = infoDictionary?["CFBundleVersion"] as? String ?? "1"
