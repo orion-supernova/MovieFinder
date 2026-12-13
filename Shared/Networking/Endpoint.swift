@@ -6,7 +6,7 @@ nonisolated struct Endpoint: Hashable, Sendable {
 
     static func movies(in category: MovieCategory, page: Int) -> Endpoint {
         let path = switch category {
-        case .trending: "trending/movie/week"
+        case .trending: "trending/movie/day"
         case .popular: "movie/popular"
         case .topRated: "movie/top_rated"
         }

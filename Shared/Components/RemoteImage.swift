@@ -10,17 +10,17 @@ struct RemoteImage<Placeholder: View>: View {
     @State private var loadedURL: URL?
 
     var body: some View {
-        ZStack {
-            placeholder
-
-            if let image, loadedURL == url {
-                Image(decorative: image, scale: 1)
-                    .resizable()
-                    .scaledToFill()
-                    .transition(.opacity)
+        placeholder
+            .overlay {
+                if let image, loadedURL == url {
+                    Image(decorative: image, scale: 1)
+                        .resizable()
+                        .scaledToFill()
+                        .transition(.opacity)
+                }
             }
-        }
-        .task(id: url) {
+            .clipped()
+            .task(id: url) {
             await load()
         }
     }
