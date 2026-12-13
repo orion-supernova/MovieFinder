@@ -67,6 +67,7 @@ struct FeedView: View {
                                 TipView(currentTip, arrowEdge: currentTip is HeroSwipeTip ? .top : .bottom)
                                     .padding(.horizontal, 20)
                                     .padding(.vertical, -12)
+                                    .id(currentTip.id)
                             }
 
                             VStack(alignment: .leading, spacing: 12) {
