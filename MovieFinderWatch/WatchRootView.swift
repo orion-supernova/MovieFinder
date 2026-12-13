@@ -8,7 +8,7 @@ struct WatchRootView: View {
             WatchFavoritesView()
             WatchSearchView()
         }
-        .tabViewStyle(.verticalPage)
+        .tabViewStyle(.page)
     }
 }
 
