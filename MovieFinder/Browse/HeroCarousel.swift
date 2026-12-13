@@ -17,6 +17,7 @@ struct HeroCarousel: View {
                     .contextMenu {
                         FavoriteButton(movie: movie)
                     }
+                    .favoriteAccessibilityAction(movie)
                     .containerRelativeFrame(.horizontal) { length, _ in
                         length > 700 ? (length - spacing) / 2 : length
                     }
@@ -55,6 +56,7 @@ struct HeroCard: View {
                     Text(movie.title)
                         .font(.title2.bold())
                         .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 8) {
                         if let year = movie.releaseYear {
                             Text(year, format: .number.grouping(.never))
@@ -67,13 +69,15 @@ struct HeroCard: View {
                     .foregroundStyle(.white.opacity(0.85))
                 }
                 .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.4), radius: 4)
                 .padding(20)
             }
             .clipShape(.rect(cornerRadius: 24))
             .contentShape(.rect(cornerRadius: 24))
             .shadow(color: .black.opacity(0.15), radius: 16, y: 8)
-            .accessibilityElement(children: .combine)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(movie.title)
+            .accessibilityValue(movie.accessibilitySummary)
             .accessibilityHint("Shows movie details")
     }
 }

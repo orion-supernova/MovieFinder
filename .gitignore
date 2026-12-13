@@ -6,3 +6,4 @@ build/
 .swiftpm/
 *.xcresult
 Secrets.plist
+*.profraw

@@ -37,12 +37,17 @@ struct ArtworkPlaceholder: View {
     var body: some View {
         Rectangle()
             .fill(gradient)
+            .overlay {
+                if title != nil {
+                    LinearGradient(colors: [.black.opacity(0.35), .black.opacity(0.75)], startPoint: .top, endPoint: .bottom)
+                }
+            }
             .overlay(alignment: .bottomLeading) {
                 if let title {
                     Text(title)
                         .font(.headline)
                         .fontDesign(.serif)
-                        .foregroundStyle(.white.opacity(0.9))
+                        .foregroundStyle(.white)
                         .lineLimit(3)
                         .minimumScaleFactor(0.6)
                         .padding(12)
