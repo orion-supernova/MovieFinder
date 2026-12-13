@@ -4,6 +4,7 @@ struct MovieDetailView: View {
     let movie: Movie
 
     @Environment(MovieDetailStore.self) private var store
+    @State private var showsNavigationTitle = false
 
     var body: some View {
         let state = store.state(for: movie.id)
@@ -46,11 +47,18 @@ struct MovieDetailView: View {
                 .frame(maxWidth: 900, alignment: .leading)
             }
         }
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top > 320
+        } action: { _, isPastHeader in
+            withAnimation(.easeInOut(duration: 0.2)) {
+                showsNavigationTitle = isPastHeader
+            }
+        }
         #if os(iOS)
         .ignoresSafeArea(edges: .top)
         .navigationBarTitleDisplayMode(.inline)
         #endif
-        .navigationTitle(movie.title)
+        .navigationTitle(showsNavigationTitle ? movie.title : "")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 FavoriteButton(movie: detail?.movie ?? movie)
