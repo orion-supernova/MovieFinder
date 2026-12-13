@@ -2,6 +2,8 @@ import SwiftUI
 
 struct WatchRootView: View {
     @Environment(CatalogStore.self) private var catalog
+    @Environment(CloudSyncStore.self) private var cloudSync
+    @Environment(\.scenePhase) private var scenePhase
     #if DEBUG
     @Environment(FavoritesStore.self) private var favorites
     #endif
@@ -19,6 +21,14 @@ struct WatchRootView: View {
             .tabViewStyle(.page)
             .navigationDestination(for: Movie.self) { movie in
                 WatchDetailView(movie: movie)
+            }
+        }
+        .task {
+            await cloudSync.refresh()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await cloudSync.refresh() }
             }
         }
         #if DEBUG
@@ -83,6 +93,7 @@ struct WatchFeedView: View {
 
 struct WatchFavoritesView: View {
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(CloudSyncStore.self) private var sync
 
     var body: some View {
         Group {
@@ -91,16 +102,49 @@ struct WatchFavoritesView: View {
                     title: "No Favorites",
                     message: "Tap the heart on a movie to save it.",
                     systemImage: "heart"
-                )
+                ) {
+                    if sync.state.needsAttention {
+                        WatchSyncNote(state: sync.state)
+                            .padding(.top, 8)
+                    }
+                }
             } else {
-                List(favorites.movies) { movie in
-                    NavigationLink(value: movie) {
-                        WatchMovieRow(movie: movie)
+                List {
+                    ForEach(favorites.movies) { movie in
+                        NavigationLink(value: movie) {
+                            WatchMovieRow(movie: movie)
+                        }
+                    }
+                    if sync.state.needsAttention {
+                        WatchSyncNote(state: sync.state)
                     }
                 }
             }
         }
         .navigationTitle("Favorites")
+    }
+}
+
+struct WatchSyncNote: View {
+    let state: CloudSyncState
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(state.title)
+                    .font(.footnote.weight(.semibold))
+                if let message = state.message {
+                    Text(message)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } icon: {
+            Image(systemName: state.systemImage)
+                .foregroundStyle(state.isWarning ? .orange : .secondary)
+        }
+        .listRowBackground(Color.clear)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -127,10 +171,11 @@ struct WatchMovieRow: View {
     }
 }
 
-struct WatchMessageView: View {
+struct WatchMessageView<Footer: View>: View {
     let title: LocalizedStringResource
     let message: LocalizedStringResource
     let systemImage: String
+    @ViewBuilder var footer: Footer
 
     var body: some View {
         ScrollView {
@@ -143,10 +188,18 @@ struct WatchMessageView: View {
                 Text(message)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                footer
+                    .multilineTextAlignment(.leading)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
         }
+    }
+}
+
+extension WatchMessageView where Footer == EmptyView {
+    init(title: LocalizedStringResource, message: LocalizedStringResource, systemImage: String) {
+        self.init(title: title, message: message, systemImage: systemImage) { EmptyView() }
     }
 }
 

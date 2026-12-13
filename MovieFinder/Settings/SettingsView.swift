@@ -96,11 +96,7 @@ struct SettingsView: View {
                 } label: {
                     Label("Saved Movies", systemImage: "heart")
                 }
-                Label {
-                    Text(favorites.syncStatus.title)
-                } icon: {
-                    Image(systemName: favorites.syncStatus.systemImage)
-                }
+                CloudSyncStatusView()
             }
 
             Section {

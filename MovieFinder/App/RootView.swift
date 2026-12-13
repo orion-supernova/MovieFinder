@@ -12,6 +12,8 @@ struct RootView: View {
 
     @Environment(FeedbackStore.self) private var feedback
     @Environment(OnboardingStore.self) private var onboarding
+    @Environment(CloudSyncStore.self) private var cloudSync
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView(selection: $selection) {
@@ -60,6 +62,14 @@ struct RootView: View {
                 case .apiKey: APIKeyView()
                 case .welcome: WelcomeView()
                 }
+            }
+        }
+        .task {
+            await cloudSync.refresh()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await cloudSync.refresh() }
             }
         }
         .onChange(of: onboarding.isWelcomePresented, initial: true) { _, isPresented in

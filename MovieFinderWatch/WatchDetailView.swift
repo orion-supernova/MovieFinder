@@ -46,6 +46,7 @@ struct WatchDetailView: View {
                 } label: {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
                         .contentTransition(.symbolEffect(.replace))
+                        .symbolEffect(.bounce, value: isFavorite)
                 }
                 .tint(.pink)
                 .accessibilityLabel(isFavorite ? Text("Remove from Favorites") : Text("Add to Favorites"))
