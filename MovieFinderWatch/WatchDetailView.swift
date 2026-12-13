@@ -21,18 +21,14 @@ struct WatchDetailView: View {
                             .font(.headline)
                             .foregroundStyle(.primary)
                             .lineLimit(3)
-                        if let year = movie.releaseYear {
-                            Text(year, format: .number.grouping(.never))
-                        }
-                        if let runtime = detail?.runtime {
-                            Text(Duration.seconds(runtime * 60), format: .units(allowed: [.hours, .minutes], width: .narrow))
-                        }
+                        Text(facts(runtime: detail?.runtime))
                         if movie.hasRating {
                             RatingLabel(rating: movie.voteAverage)
                         }
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .accessibilityElement(children: .combine)
 
@@ -50,11 +46,22 @@ struct WatchDetailView: View {
                         .font(.footnote)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .navigationTitle(movie.title)
         .task {
             await store.load(movie.id)
         }
+    }
+
+    private func facts(runtime: Int?) -> String {
+        var parts: [String] = []
+        if let year = movie.releaseYear {
+            parts.append(year.formatted(.number.grouping(.never)))
+        }
+        if let runtime {
+            parts.append(Duration.seconds(runtime * 60).formatted(.units(allowed: [.hours, .minutes], width: .narrow)))
+        }
+        return parts.joined(separator: " · ")
     }
 }
 
