@@ -113,6 +113,10 @@ MovieFinder follows the **MV** pattern. Views read `@Observable` stores straight
 - **Caching**: TMDB sends proper HTTP cache headers, so the app relies on them. Movie data and images each get their own disk cache (100 MB and 500 MB). Fresh responses come straight from disk. Stale ones are revalidated with ETag or Last-Modified, so nothing is downloaded again unless it changed on the server. When you're offline, the last cached copy is shown. Decoded images live in a memory cache with a size limit, and duplicate requests for the same image are merged into one.
 - **Previews**: every preview runs offline with sample data through the `.mockData` preview trait.
 
+## Developer guide
+
+[`Docs/MovieFinder-Gelistirici-Rehberi.html`](Docs/MovieFinder-Gelistirici-Rehberi.html) is an in-depth guide in Turkish. It covers every concept, pattern and decision in the project, along with its alternatives, and maps each source file to the explanation for it. Open it in any browser.
+
 ## Tests
 
 ```sh
