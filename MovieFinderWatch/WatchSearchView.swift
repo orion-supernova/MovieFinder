@@ -4,27 +4,44 @@ struct WatchSearchView: View {
     @Environment(SearchStore.self) private var search
 
     var body: some View {
-        @Bindable var search = search
-
         NavigationStack {
             content
-                .navigationTitle("Search")
+                .navigationTitle(search.submittedQuery.isEmpty ? Text("Search") : Text(verbatim: search.submittedQuery))
+                .toolbar {
+                    if search.state != .idle {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            searchLink {
+                                Image(systemName: "magnifyingglass")
+                            }
+                            .accessibilityLabel("Search")
+                        }
+                    }
+                }
                 .navigationDestination(for: Movie.self) { movie in
                     WatchDetailView(movie: movie)
                 }
         }
-        .searchable(text: $search.query, prompt: "Movies")
     }
 
     @ViewBuilder
     private var content: some View {
         switch search.state {
         case .idle:
-            WatchMessageView(
-                title: "Find a Movie",
-                message: "Tap the search field, then speak or scribble a title.",
-                systemImage: "mic"
-            )
+            ScrollView {
+                VStack(spacing: 12) {
+                    searchLink {
+                        Label("Search Movies", systemImage: "mic.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.pink)
+
+                    Text("Speak or scribble a title.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+            }
         case .searching:
             ProgressView()
         case .results(let movies):
@@ -41,6 +58,12 @@ struct WatchSearchView: View {
             )
         case .failed(let error):
             WatchMessageView(title: error.title, message: error.message, systemImage: error.systemImage)
+        }
+    }
+
+    private func searchLink(@ViewBuilder label: () -> some View) -> some View {
+        TextFieldLink(prompt: Text("Movies"), label: label) { text in
+            search.query = text
         }
     }
 }
