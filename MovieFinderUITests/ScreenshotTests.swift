@@ -47,6 +47,15 @@ final class ScreenshotTests: XCTestCase {
             }
         }
 
+    }
+
+    @MainActor
+    func testCaptureMoreScreens() {
+        let app = XCUIApplication()
+        app.launch()
+        _ = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch.waitForExistence(timeout: 10)
+        sleep(2)
+
         tab("Favorites", in: app).tap()
         sleep(3)
         capture("04-favorites", app)
@@ -59,6 +68,25 @@ final class ScreenshotTests: XCTestCase {
             sleep(4)
             capture("05-search", app)
         }
+
+        tab("Trending", in: app).tap()
+        let settings = app.buttons["settingsButton"].firstMatch
+        if settings.waitForExistence(timeout: 5) {
+            settings.tap()
+            sleep(2)
+            capture("08-settings", app)
+        }
+    }
+
+    @MainActor
+    func testCaptureTurkish() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launch()
+
+        _ = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch.waitForExistence(timeout: 10)
+        sleep(5)
+        capture("09-turkish", app)
     }
 
     @MainActor
