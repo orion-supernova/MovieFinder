@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct CategoryView: View {
     let category: MovieCategory
@@ -29,7 +30,18 @@ struct CategoryView: View {
 struct FeedView: View {
     let feed: MovieFeed
 
+    @State private var tips = TipGroup(.ordered) {
+        HeroSwipeTip()
+        ScrollTip()
+        OpenMovieTip()
+        FavoriteHoldTip()
+    }
+
     private let heroCount = 5
+
+    private var currentTip: (any AnimatedTip)? {
+        tips.currentTip as? any AnimatedTip
+    }
 
     var body: some View {
         Group {
@@ -49,7 +61,13 @@ struct FeedView: View {
                         if feed.movies.isEmpty {
                             FeedPlaceholder()
                         } else {
-                            HeroCarousel(movies: Array(feed.movies.prefix(heroCount)))
+                            HeroCarousel(movies: Array(feed.movies.prefix(heroCount)), tip: currentTip as? HeroSwipeTip)
+
+                            if let currentTip {
+                                TipView(currentTip, arrowEdge: currentTip is HeroSwipeTip ? .top : .bottom)
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, -12)
+                            }
 
                             VStack(alignment: .leading, spacing: 12) {
                                 SectionHeader(feed.category.subtitle)
@@ -57,8 +75,9 @@ struct FeedView: View {
 
                                 PosterGrid(movies: Array(feed.movies.dropFirst(heroCount)), onAppear: { movie in
                                     Task { await feed.loadMore(after: movie) }
-                                }, showsFavoriteTip: true)
+                                }, posterTip: currentTip)
                             }
+                            .tipHint(currentTip as? ScrollTip)
 
                             if feed.isLoadingMore {
                                 ProgressView()
@@ -70,6 +89,13 @@ struct FeedView: View {
                 }
                 .refreshable {
                     await feed.refresh()
+                }
+                .onScrollGeometryChange(for: Bool.self) { geometry in
+                    geometry.contentOffset.y + geometry.contentInsets.top > 160
+                } action: { _, scrolledDown in
+                    if scrolledDown {
+                        ScrollTip().invalidate(reason: .actionPerformed)
+                    }
                 }
             }
         }

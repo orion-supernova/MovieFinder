@@ -4,7 +4,7 @@ import TipKit
 struct PosterGrid: View {
     let movies: [Movie]
     var onAppear: ((Movie) -> Void)?
-    var showsFavoriteTip = false
+    var posterTip: (any AnimatedTip)?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -31,14 +31,17 @@ struct PosterGrid: View {
                     FavoriteButton(movie: movie)
                 }
                 .favoriteAccessibilityAction(movie)
-                .popoverTip(showsFavoriteTip && movie.id == movies.first?.id ? FavoriteHoldTip() : nil, arrowEdge: .top)
-                .tipHint(showsFavoriteTip && movie.id == movies.first?.id ? FavoriteHoldTip() : nil, style: .press)
+                .tipHint(movie.id == movies.first?.id ? cardTip : nil)
                 .onAppear {
                     onAppear?(movie)
                 }
             }
         }
         .padding(.horizontal, 20)
+    }
+
+    private var cardTip: (any AnimatedTip)? {
+        posterTip is OpenMovieTip || posterTip is FavoriteHoldTip ? posterTip : nil
     }
 }
 

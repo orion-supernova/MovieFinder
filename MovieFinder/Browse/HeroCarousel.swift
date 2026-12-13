@@ -3,6 +3,7 @@ import TipKit
 
 struct HeroCarousel: View {
     let movies: [Movie]
+    var tip: HeroSwipeTip?
 
     private let spacing: CGFloat = 16
 
@@ -13,7 +14,6 @@ struct HeroCarousel: View {
                     NavigationLink(value: movie) {
                         HeroCard(movie: movie)
                     }
-                    .popoverTip(movie.id == movies.first?.id ? swipeTip : nil, arrowEdge: .bottom)
                     .buttonStyle(.plain)
                     .movieTransitionSource(movie)
                     .contextMenu {
@@ -29,7 +29,7 @@ struct HeroCarousel: View {
                 }
             }
             .scrollTargetLayout()
-            .tipHint(movies.isEmpty ? nil : swipeTip, style: .swipe)
+            .tipHint(tip)
         }
         .contentMargins(.horizontal, 20, for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)
@@ -37,12 +37,10 @@ struct HeroCarousel: View {
         .scrollClipDisabled()
         .onScrollPhaseChange { _, phase in
             if phase == .interacting {
-                swipeTip.invalidate(reason: .actionPerformed)
+                HeroSwipeTip().invalidate(reason: .actionPerformed)
             }
         }
     }
-
-    private var swipeTip: HeroSwipeTip { HeroSwipeTip() }
 }
 
 struct HeroCard: View {

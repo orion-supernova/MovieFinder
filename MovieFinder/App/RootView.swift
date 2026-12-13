@@ -75,8 +75,11 @@ struct RootView: View {
         .onChange(of: onboarding.isWelcomePresented, initial: true) { _, isPresented in
             if isPresented {
                 sheet = .welcome
-            } else if sheet == .welcome {
-                sheet = nil
+            } else {
+                MovieTips.isWelcomeCompleted = true
+                if sheet == .welcome {
+                    sheet = nil
+                }
             }
         }
     }

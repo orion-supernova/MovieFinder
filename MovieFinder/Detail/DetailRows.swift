@@ -7,7 +7,8 @@ struct CastRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("Cast")
-                .popoverTip(CastTip(), arrowEdge: .bottom)
+
+            TipView(CastTip(), arrowEdge: .bottom)
 
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 16) {
