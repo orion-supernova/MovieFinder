@@ -54,6 +54,8 @@ nonisolated struct TMDBMovieService: MovieService {
         let response: URLResponse
         do {
             (data, response) = try await transport.sendPreferringCacheWhenOffline(request)
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
         } catch {
             throw TMDBError(error)
         }

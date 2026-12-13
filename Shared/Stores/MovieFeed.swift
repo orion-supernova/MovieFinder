@@ -12,6 +12,7 @@ final class MovieFeed: Identifiable {
     @ObservationIgnored private var page = 0
     @ObservationIgnored private var totalPages = 1
     @ObservationIgnored private let prefetchDistance = 6
+    @ObservationIgnored private var initialLoad: Task<Void, Never>?
 
     var id: MovieCategory { category }
 
@@ -25,8 +26,16 @@ final class MovieFeed: Identifiable {
     }
 
     func loadIfNeeded() async {
-        guard case .idle = phase else { return }
-        await refresh()
+        if case .loaded = phase { return }
+        if case .failed = phase { return }
+        if let initialLoad {
+            await initialLoad.value
+            return
+        }
+        let load = Task { await refresh() }
+        initialLoad = load
+        await load.value
+        initialLoad = nil
     }
 
     func refresh() async {
@@ -68,6 +77,8 @@ final class MovieFeed: Identifiable {
     }
 
     func reset() {
+        initialLoad?.cancel()
+        initialLoad = nil
         movies = []
         page = 0
         totalPages = 1
