@@ -43,6 +43,12 @@ struct APIKeyView: View {
                         }
                     }
                 }
+
+                Section {
+                    Text("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
             }
             .formStyle(.grouped)
             .navigationTitle("API Key")
