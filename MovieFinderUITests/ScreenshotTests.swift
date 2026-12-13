@@ -88,7 +88,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testCaptureWelcomeAndTip() {
         let app = XCUIApplication()
-        app.launchArguments += ["-onboarding.welcomeCompleted", "NO", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-onboarding.welcomeCompleted", "NO", "-tips.resetPending", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
 
         let continueButton = app.buttons["welcome.continue"].firstMatch

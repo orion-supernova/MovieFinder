@@ -74,6 +74,7 @@ struct MovieDetailView: View {
             }
         }
         .task(id: movie.id) {
+            OpenMovieTip().invalidate(reason: .actionPerformed)
             await MovieTips.movieOpened.donate()
             await store.load(movie.id)
         }
