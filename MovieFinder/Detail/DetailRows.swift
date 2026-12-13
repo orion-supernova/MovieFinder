@@ -5,8 +5,7 @@ struct CastRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Cast")
-                .font(.title3.bold())
+            SectionHeader("Cast")
 
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 16) {
@@ -30,6 +29,8 @@ struct CastRow: View {
 private struct CastCard: View {
     let member: CastMember
 
+    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 92
+
     var body: some View {
         VStack(spacing: 8) {
             ProfileImage(name: member.name, path: member.profilePath, size: 80)
@@ -44,7 +45,7 @@ private struct CastCard: View {
             .lineLimit(2)
             .multilineTextAlignment(.center)
         }
-        .frame(width: 92)
+        .frame(width: width)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Shows movies with \(member.name)")
@@ -55,19 +56,25 @@ private struct CastCard: View {
 struct SimilarRow: View {
     let movies: [Movie]
 
+    @ScaledMetric(relativeTo: .subheadline) private var cardWidth: CGFloat = 120
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("More Like This")
-                .font(.title3.bold())
+            SectionHeader("More Like This")
 
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 14) {
                     ForEach(movies.prefix(15)) { movie in
                         NavigationLink(value: movie) {
                             PosterCard(movie: movie)
-                                .frame(width: 120)
+                                .frame(width: cardWidth)
                         }
                         .buttonStyle(.plain)
+                        .movieTransitionSource(movie)
+                        .contextMenu {
+                            FavoriteButton(movie: movie)
+                        }
+                        .favoriteAccessibilityAction(movie)
                     }
                 }
             }

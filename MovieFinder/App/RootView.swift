@@ -38,6 +38,9 @@ struct RootView: View {
             .accessibilityIdentifier("tab.search")
         }
         .tabViewStyle(.sidebarAdaptable)
+        #if os(macOS)
+        .environment(\.sidebarRowSize, .large)
+        #endif
         #if os(iOS)
         .tabBarMinimizeBehavior(.onScrollDown)
         #endif

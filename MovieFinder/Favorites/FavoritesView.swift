@@ -15,6 +15,11 @@ struct FavoritesView: View {
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 24) {
+                            #if os(macOS)
+                            PageTitle("Favorites")
+                                .padding(.horizontal, 20)
+                            #endif
+
                             PosterGrid(movies: favorites.movies)
 
                             Label {
@@ -32,6 +37,7 @@ struct FavoritesView: View {
                 }
             }
             .navigationTitle("Favorites")
+            .hidesToolbarTitleOnMac()
             .movieDestinations()
             .settingsToolbarButton()
         }

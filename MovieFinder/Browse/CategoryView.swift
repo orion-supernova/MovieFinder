@@ -9,6 +9,7 @@ struct CategoryView: View {
         NavigationStack {
             FeedView(feed: catalog.feed(for: category))
                 .navigationTitle(Text(category.title))
+                .hidesToolbarTitleOnMac()
                 .movieDestinations()
                 .settingsToolbarButton()
         }
@@ -29,14 +30,19 @@ struct FeedView: View {
             } else {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 32) {
+                        #if os(macOS)
+                        PageTitle(feed.category.title)
+                            .padding(.horizontal, 20)
+                            .padding(.bottom, -8)
+                        #endif
+
                         if feed.movies.isEmpty {
                             FeedPlaceholder()
                         } else {
                             HeroCarousel(movies: Array(feed.movies.prefix(heroCount)))
 
                             VStack(alignment: .leading, spacing: 12) {
-                                Text(feed.category.subtitle)
-                                    .font(.title3.bold())
+                                SectionHeader(feed.category.subtitle)
                                     .padding(.horizontal, 20)
 
                                 PosterGrid(movies: Array(feed.movies.dropFirst(heroCount))) { movie in
@@ -66,6 +72,8 @@ struct FeedView: View {
 }
 
 private struct FeedPlaceholder: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: 32) {
             RoundedRectangle(cornerRadius: 24)
@@ -74,7 +82,7 @@ private struct FeedPlaceholder: View {
                 .frame(maxWidth: 720)
                 .padding(.horizontal, 20)
 
-            LazyVGrid(columns: PosterGrid.columns, spacing: 24) {
+            LazyVGrid(columns: PosterGrid.columns(for: dynamicTypeSize), spacing: 24) {
                 ForEach(0..<12, id: \.self) { _ in
                     RoundedRectangle(cornerRadius: 12)
                         .fill(.quaternary)
@@ -83,7 +91,8 @@ private struct FeedPlaceholder: View {
             }
             .padding(.horizontal, 20)
         }
-        .accessibilityLabel("Loading")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Loading movies")
     }
 }
 

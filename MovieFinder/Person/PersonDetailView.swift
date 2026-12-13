@@ -22,8 +22,7 @@ struct PersonDetailView: View {
                     }
                     if !person.filmography.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Filmography")
-                                .font(.title3.bold())
+                            SectionHeader("Filmography")
                                 .padding(.horizontal, 20)
                             PosterGrid(movies: person.filmography.map(\.movie))
                         }
@@ -106,8 +105,7 @@ private struct Biography: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Biography")
-                .font(.title3.bold())
+            SectionHeader("Biography")
 
             ExpandableText(text: text)
                 .foregroundStyle(.primary.opacity(0.9))
@@ -119,10 +117,11 @@ private struct Biography: View {
 private struct KnownForRow: View {
     let credits: [PersonCredit]
 
+    @ScaledMetric(relativeTo: .subheadline) private var cardWidth: CGFloat = 120
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Known For")
-                .font(.title3.bold())
+            SectionHeader("Known For")
                 .padding(.horizontal, 20)
 
             ScrollView(.horizontal) {
@@ -138,13 +137,14 @@ private struct KnownForRow: View {
                                         .lineLimit(1)
                                 }
                             }
-                            .frame(width: 120)
+                            .frame(width: cardWidth)
                         }
                         .buttonStyle(.plain)
                         .movieTransitionSource(credit.movie)
                         .contextMenu {
                             FavoriteButton(movie: credit.movie)
                         }
+                        .favoriteAccessibilityAction(credit.movie)
                     }
                 }
             }
