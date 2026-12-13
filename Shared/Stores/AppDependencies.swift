@@ -3,6 +3,7 @@ import Foundation
 struct AppDependencies {
     var movieService: any MovieService
     var imageLoader: any ImageLoading
+    var cacheManager: any CacheManaging
     var credentialResolver: any CredentialProviding
     var credentialStore: any CredentialStoring
     var favoritesRepository: any FavoritesRepository
@@ -25,6 +26,7 @@ extension AppDependencies {
         return AppDependencies(
             movieService: TMDBMovieService(credentials: resolver),
             imageLoader: ImagePipeline.shared,
+            cacheManager: HTTPCacheManager(),
             credentialResolver: resolver,
             credentialStore: keychain,
             favoritesRepository: SwiftDataFavoritesRepository(container: persistence.container),
@@ -43,6 +45,7 @@ extension AppDependencies {
         return AppDependencies(
             movieService: service,
             imageLoader: PlaceholderImageLoader(),
+            cacheManager: InMemoryCacheManager(),
             credentialResolver: store,
             credentialStore: store,
             favoritesRepository: InMemoryFavoritesRepository(favorites),

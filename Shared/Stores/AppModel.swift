@@ -7,9 +7,11 @@ import SwiftUI
 final class AppModel {
     let catalog: CatalogStore
     let details: MovieDetailStore
+    let people: PersonStore
     let favorites: FavoritesStore
     let search: SearchStore
     let credentials: CredentialsStore
+    let storage: StorageStore
     let imageLoader: any ImageLoading
 
     @ObservationIgnored private var subscription: AnyCancellable?
@@ -17,14 +19,17 @@ final class AppModel {
     init(dependencies: AppDependencies) {
         catalog = CatalogStore(service: dependencies.movieService)
         details = MovieDetailStore(service: dependencies.movieService)
+        people = PersonStore(peopleFrom: dependencies.movieService)
         favorites = FavoritesStore(repository: dependencies.favoritesRepository, syncStatus: dependencies.syncStatus)
         search = SearchStore(service: dependencies.movieService, debouncer: dependencies.searchDebouncer)
         credentials = CredentialsStore(resolver: dependencies.credentialResolver, store: dependencies.credentialStore)
+        storage = StorageStore(manager: dependencies.cacheManager)
         imageLoader = dependencies.imageLoader
 
-        subscription = credentials.changes.sink { [catalog, details] in
+        subscription = credentials.changes.sink { [catalog, details, people] in
             catalog.reset()
             details.reset()
+            people.reset()
         }
     }
 }
@@ -37,9 +42,11 @@ extension View {
     func environment(_ model: AppModel) -> some View {
         environment(model.catalog)
             .environment(model.details)
+            .environment(model.people)
             .environment(model.favorites)
             .environment(model.search)
             .environment(model.credentials)
+            .environment(model.storage)
             .environment(\.imageLoader, model.imageLoader)
     }
 }

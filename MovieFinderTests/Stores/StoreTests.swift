@@ -169,3 +169,18 @@ struct CredentialsStoreTests {
         #expect(feed.movies.isEmpty)
     }
 }
+
+@Suite("Storage")
+struct StorageStoreTests {
+    @Test func reportsAndClearsUsage() async {
+        let store = StorageStore(manager: InMemoryCacheManager(CacheUsage(images: 2_000, data: 500)))
+
+        #expect(store.usage == nil)
+        await store.refresh()
+        #expect(store.usage?.total == 2_500)
+
+        await store.clear()
+        #expect(store.usage == .zero)
+        #expect(!store.isClearing)
+    }
+}

@@ -32,6 +32,19 @@ final class ScreenshotTests: XCTestCase {
 
             app.buttons["favoriteButton"].firstMatch.tap()
             sleep(1)
+            capture("03b-detail-favorited", app)
+
+            let castMember = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'cast.'")).firstMatch
+            app.swipeUp()
+            if castMember.waitForExistence(timeout: 5) {
+                castMember.tap()
+                _ = app.staticTexts["Known For"].waitForExistence(timeout: 10)
+                sleep(3)
+                capture("06-person", app)
+                app.swipeUp()
+                sleep(2)
+                capture("07-person-filmography", app)
+            }
         }
 
         tab("Favorites", in: app).tap()

@@ -39,6 +39,43 @@ final class MovieFinderUITests: XCTestCase {
     }
 
     @MainActor
+    func testTappingCastMemberShowsTheirMovies() {
+        launch()
+
+        let poster = app.descendants(matching: .any)["poster.1"].firstMatch
+        XCTAssertTrue(poster.waitForExistence(timeout: 5))
+        poster.tap()
+
+        let castMember = app.descendants(matching: .any)["cast.101"].firstMatch
+        XCTAssertTrue(castMember.waitForExistence(timeout: 5))
+        castMember.tap()
+
+        XCTAssertTrue(app.staticTexts["Known For"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Filmography"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSettingsClearsCache() {
+        launch()
+
+        let settings = app.buttons["settingsButton"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+
+        let clear = app.buttons["settings.clearCache"].firstMatch
+        XCTAssertTrue(clear.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Connected"].exists)
+        clear.tap()
+
+        let confirm = app.buttons.matching(NSPredicate(format: "label == %@", "Clear Cache")).element(boundBy: 1)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+
+        let emptied = expectation(for: NSPredicate(format: "isEnabled == false"), evaluatedWith: clear)
+        wait(for: [emptied], timeout: 5)
+    }
+
+    @MainActor
     func testFavoritesStartsEmpty() {
         launch()
 

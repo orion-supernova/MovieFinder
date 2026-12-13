@@ -1,0 +1,122 @@
+import SwiftUI
+
+struct SettingsView: View {
+    var showsDoneButton = true
+
+    @Environment(CredentialsStore.self) private var credentials
+    @Environment(StorageStore.self) private var storage
+    @Environment(FavoritesStore.self) private var favorites
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var isConfirmingClear = false
+
+    var body: some View {
+        Form {
+            Section("TMDB") {
+                NavigationLink {
+                    APIKeyView(showsCancelButton: false)
+                } label: {
+                    LabeledContent {
+                        Text(credentials.isConfigured ? "Connected" : "Not Set")
+                    } label: {
+                        Label("API Key", systemImage: "key")
+                    }
+                }
+                .accessibilityIdentifier("settings.apiKey")
+            }
+
+            Section {
+                LabeledContent {
+                    usageText(\.images)
+                } label: {
+                    Label("Images", systemImage: "photo.on.rectangle")
+                }
+                LabeledContent {
+                    usageText(\.data)
+                } label: {
+                    Label("Movie Data", systemImage: "doc.text")
+                }
+                Button("Clear Cache", role: .destructive) {
+                    isConfirmingClear = true
+                }
+                .disabled(storage.isClearing || storage.usage?.total == 0)
+                .accessibilityIdentifier("settings.clearCache")
+            } header: {
+                Text("Storage")
+            } footer: {
+                Text("Posters and movie data are kept so they load instantly and work offline. They download again when needed.")
+            }
+
+            Section("Favorites") {
+                LabeledContent {
+                    Text(favorites.movies.count, format: .number)
+                } label: {
+                    Label("Saved Movies", systemImage: "heart")
+                }
+                Label {
+                    Text(favorites.syncStatus.title)
+                } icon: {
+                    Image(systemName: favorites.syncStatus.systemImage)
+                }
+            }
+
+            Section {
+                LabeledContent("Version", value: Bundle.main.displayVersion)
+                Link(destination: URL(string: "https://www.themoviedb.org")!) {
+                    Label("The Movie Database", systemImage: "arrow.up.forward.app")
+                }
+            } header: {
+                Text("About")
+            } footer: {
+                Text("This product uses the TMDB API but is not endorsed or certified by TMDB.")
+            }
+        }
+        .formStyle(.grouped)
+        .navigationTitle("Settings")
+        .toolbar {
+            if showsDoneButton {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", role: .confirm) {
+                        dismiss()
+                    }
+                }
+            }
+        }
+        .confirmationDialog("Clear Cache?", isPresented: $isConfirmingClear, titleVisibility: .visible) {
+            Button("Clear Cache", role: .destructive) {
+                Task { await storage.clear() }
+            }
+        } message: {
+            Text("Your favorites and API key are kept.")
+        }
+        .task {
+            await storage.refresh()
+        }
+    }
+
+    @ViewBuilder
+    private func usageText(_ keyPath: KeyPath<CacheUsage, Int>) -> some View {
+        if let usage = storage.usage {
+            Text(Int64(usage[keyPath: keyPath]), format: .byteCount(style: .file))
+                .contentTransition(.numericText())
+                .accessibilityIdentifier("settings.usage")
+        } else {
+            ProgressView()
+                .controlSize(.small)
+        }
+    }
+}
+
+extension Bundle {
+    var displayVersion: String {
+        let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
+    }
+}
+
+#Preview(traits: .mockData) {
+    NavigationStack {
+        SettingsView()
+    }
+}

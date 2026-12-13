@@ -8,7 +8,7 @@ enum AppTab: Hashable {
 
 struct RootView: View {
     @State private var selection: AppTab = .category(.trending)
-    @State private var isPresentingAPIKey = false
+    @State private var sheet: RootSheet?
 
     var body: some View {
         TabView(selection: $selection) {
@@ -41,23 +41,62 @@ struct RootView: View {
         #if os(iOS)
         .tabBarMinimizeBehavior(.onScrollDown)
         #endif
-        .environment(\.presentAPIKeyEntry, PresentAPIKeyEntryAction { isPresentingAPIKey = true })
-        .sheet(isPresented: $isPresentingAPIKey) {
-            APIKeyView()
+        .environment(\.presentSheet, PresentSheetAction { sheet = $0 })
+        .sheet(item: $sheet) { sheet in
+            NavigationStack {
+                switch sheet {
+                case .settings: SettingsView()
+                case .apiKey: APIKeyView()
+                }
+            }
         }
     }
 }
 
-struct PresentAPIKeyEntryAction {
-    let action: () -> Void
+enum RootSheet: String, Identifiable {
+    case settings
+    case apiKey
 
-    func callAsFunction() {
-        action()
+    var id: Self { self }
+}
+
+struct PresentSheetAction {
+    let action: (RootSheet) -> Void
+
+    func callAsFunction(_ sheet: RootSheet) {
+        action(sheet)
     }
 }
 
 extension EnvironmentValues {
-    @Entry var presentAPIKeyEntry = PresentAPIKeyEntryAction {}
+    @Entry var presentSheet = PresentSheetAction { _ in }
+}
+
+struct SettingsToolbarButton: ViewModifier {
+    @Environment(\.presentSheet) private var presentSheet
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+        #else
+        content.toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    presentSheet(.settings)
+                } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("settingsButton")
+            }
+        }
+        #endif
+    }
+}
+
+extension View {
+    func settingsToolbarButton() -> some View {
+        modifier(SettingsToolbarButton())
+    }
 }
 
 #Preview(traits: .mockData) {
