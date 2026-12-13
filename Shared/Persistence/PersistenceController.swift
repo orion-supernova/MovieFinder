@@ -22,6 +22,14 @@ enum SyncStatus: Equatable, Sendable {
         case .temporary: "exclamationmark.icloud"
         }
     }
+
+    nonisolated var diagnosticName: String {
+        switch self {
+        case .iCloud: "iCloud"
+        case .local: "Local"
+        case .temporary: "In-memory"
+        }
+    }
 }
 
 struct PersistenceController {

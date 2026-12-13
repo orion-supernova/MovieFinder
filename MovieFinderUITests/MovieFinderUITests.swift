@@ -101,6 +101,32 @@ final class MovieFinderUITests: XCTestCase {
     }
 
     @MainActor
+    func testReportAProblemFromSettings() {
+        launch()
+
+        let settings = app.buttons["settingsButton"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+
+        XCTAssertTrue(app.buttons["settings.clearCache"].firstMatch.waitForExistence(timeout: 5))
+        let report = app.buttons["settings.reportProblem"].firstMatch
+        for _ in 0..<4 where !report.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        report.tap()
+
+        let openMail = app.buttons["report.openMail"].firstMatch
+        XCTAssertTrue(openMail.waitForExistence(timeout: 5))
+        XCTAssertFalse(openMail.isEnabled)
+
+        let message = app.textViews["report.message"].firstMatch
+        message.tap()
+        message.typeText("Posters stay blank on the Popular tab.")
+        XCTAssertTrue(openMail.isEnabled)
+    }
+
+    @MainActor
     func testFavoritesStartsEmpty() {
         launch()
 

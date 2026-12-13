@@ -16,6 +16,7 @@
     { "kind": "folder", "path": "Shared", "target-membership": [ "MovieFinder", "MovieFinderWatch" ] },
     { "kind": "folder", "path": "MovieFinderWatch", "target-membership": [ "MovieFinderWatch" ] },
     { "kind": "folder", "path": "Config" },
+    { "kind": "folder", "path": "Docs" },
     { "kind": "folder", "path": "MovieFinderTests", "target-membership": [ "MovieFinderTests" ] },
     { "kind": "folder", "path": "MovieFinderUITests", "target-membership": [ "MovieFinderUITests" ] },
     {

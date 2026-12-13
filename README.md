@@ -1,135 +1,124 @@
-# MovieFinder
-
-A movie browser for iPhone, iPad, Mac, Apple Vision Pro and Apple Watch, powered by [TMDB](https://www.themoviedb.org).
+<h1 align="center">MovieFinder</h1>
 
 <p align="center">
-  <img src="Docs/Images/iphone-trending.png" width="230" alt="Trending">
-  <img src="Docs/Images/iphone-detail.png" width="230" alt="Movie details">
-  <img src="Docs/Images/iphone-search.png" width="230" alt="Search">
+  <b>Every movie, beautifully. On iPhone, iPad, Mac, Vision Pro and Apple Watch.</b>
 </p>
 
 <p align="center">
-  <img src="Docs/Images/ipad-trending.png" width="700" alt="iPad">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-0A84FF?logo=apple&logoColor=white" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/iOS%20·%20macOS%20·%20visionOS%20·%20watchOS-27-black?logo=apple" alt="Platforms">
+  <img src="https://img.shields.io/badge/Languages-English%20·%20Türkçe-34C759" alt="Languages">
 </p>
 
-## Features
+<p align="center">
+  <img src="Docs/Images/iphone-trending.png" width="200" alt="Trending">
+  <img src="Docs/Images/iphone-detail.png" width="200" alt="Movie details">
+  <img src="Docs/Images/iphone-person.png" width="200" alt="Actor page">
+  <img src="Docs/Images/iphone-search.png" width="200" alt="Search">
+</p>
 
-- **Trending, Popular and Top Rated** feeds with a hero carousel and infinite scrolling
-- **Movie details** with a stretchy backdrop, cast, trailer and similar movies
-- **Actor pages**: tap anyone in the cast to see their biography and filmography
-- **Search** with live, debounced results
-- **Favorites** stored with SwiftData and synced through iCloud when it's available
-- **Settings** with your API key, cache size and a Clear Cache button (gear button on iPhone and iPad, ⌘, on the Mac)
-- **One codebase** for iOS, iPadOS, macOS and visionOS, plus a watchOS app
-- Liquid Glass, zoom transitions, sidebar on iPad and Mac, keyboard shortcuts, Dynamic Type and VoiceOver
+<p align="center">
+  <img src="Docs/Images/mac-trending.jpg" width="820" alt="MovieFinder on Mac">
+</p>
 
-## Requirements
+## Highlights
 
-- Xcode 27 or later
-- iOS, iPadOS, macOS, visionOS and watchOS 27
-- A free TMDB account
+|  |  |
+| --- | --- |
+| 🔥 **Trending, Popular, Top Rated** | Fresh every day, with a hero carousel and endless scrolling |
+| 🎬 **Rich details** | Cast, trailers, similar movies. Tap any actor to see their films |
+| ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac and Watch |
+| ⚡️ **Fast, even offline** | Smart caching only downloads what changed |
+| ♿️ **Made for everyone** | VoiceOver, Dynamic Type and Reduce Motion, checked with Apple's audit |
+| 🇹🇷 **Speaks your language** | English and Turkish, with movie info in your language |
 
-## Getting a TMDB API key
+<p align="center">
+  <img src="Docs/Images/iphone-favorites.png" width="200" alt="Favorites">
+  <img src="Docs/Images/iphone-settings.png" width="200" alt="Settings">
+  <img src="Docs/Images/iphone-turkish.png" width="200" alt="Turkish">
+</p>
 
-1. Create a free account at [themoviedb.org/signup](https://www.themoviedb.org/signup) and verify your email.
-2. Open **Settings → API** ([themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)). If you don't have a key yet, choose **Create → Developer**, accept the terms and fill in the short form. Any app name and URL are fine for personal use.
+## Get started
 
-   ![TMDB API settings](Docs/Images/tmdb-api-settings.png)
+1. Get a free API key from [TMDB](https://www.themoviedb.org/settings/api).
+2. Open `MovieFinder.xcodeproj` in Xcode 27 and press **⌘R**.
+3. Paste your key when the app asks for it.
 
-3. Scroll down and copy either the **API Key** or the **API Read Access Token**. MovieFinder accepts both.
+<details>
+<summary><b>Step-by-step: getting a TMDB key</b></summary>
 
-   ![TMDB API keys](Docs/Images/tmdb-api-keys.png)
+1. Create a free account at [themoviedb.org/signup](https://www.themoviedb.org/signup).
+2. Open **Settings → API** and choose **Create → Developer**. Any app name and URL are fine.
 
-## Adding the key to the app
+   <img src="Docs/Images/tmdb-api-settings.png" width="600" alt="TMDB API settings">
 
-Pick one of these:
+3. Copy the **API Key** or the **API Read Access Token**. Both work.
 
-**In the app.** Run MovieFinder and tap **Add API Key**, then paste your key. It's stored in the Keychain.
+   <img src="Docs/Images/tmdb-api-keys.png" width="600" alt="TMDB API keys">
 
-**In the project.** Copy the template and paste your key into it:
+You can also put the key in the project instead of the app:
 
 ```sh
-cp Config/Secrets.example.plist Shared/Resources/Secrets.plist
+cp Config/Secrets.example.plist Shared/Resources/Secrets.plist   # git-ignored
 ```
 
-```xml
-<key>TMDBAPIKey</key>
-<string>your key here</string>
-```
+The app checks, in order: `TMDB_API_KEY` environment variable → Keychain → `Secrets.plist`.
+</details>
 
-`Shared/Resources/Secrets.plist` is ignored by git, so your key never gets committed.
+<details>
+<summary><b>iCloud sync</b></summary>
 
-**For CI or tests.** Set the `TMDB_API_KEY` environment variable in the scheme.
-
-The app checks these in order: environment variable, Keychain, then `Secrets.plist`.
-
-## iCloud sync
-
-Favorites sync between devices through the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. The app falls back on its own:
+Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder` and fall back automatically:
 
 | Situation | Storage |
 | --- | --- |
-| Signed in to iCloud, built with the iCloud capability | iCloud |
-| No iCloud account or no capability | On this device |
-| Store can't be opened | In memory for this session |
+| Signed in to iCloud, built with the capability | iCloud |
+| No iCloud account or capability | This device |
+| Store can't be opened | Memory, for this session |
 
-The Favorites screen shows which one is active.
+For another team, change the bundle identifiers and the container in `Config/MovieFinder.entitlements` and `AppDependencies.iCloudContainer`. To build without iCloud, remove `CODE_SIGN_ENTITLEMENTS` and the `ICLOUD_SYNC` condition.
+</details>
 
-**Using a different team.** Change the bundle identifiers and the container in `Config/MovieFinder.entitlements` and `AppDependencies.iCloudContainer`. Then open **Signing & Capabilities** once so Xcode registers them.
+<details>
+<summary><b>Under the hood</b></summary>
 
-**Building without iCloud.** Remove `CODE_SIGN_ENTITLEMENTS` and the `ICLOUD_SYNC` compilation condition from the targets. Favorites are then saved on the device only.
+- **MV architecture**: `@Observable` stores in the environment, with no view models
+- **Everything injectable**: protocols for networking, storage, images, cache, screen capture and credentials, with `.live()`, `.mock()` and `.uiTesting` setups
+- **Swift 6**: main actor by default, with `@concurrent` for decoding
+- **Combine where it shines**: search debounce, iCloud change merging
+- **HTTP caching**: ETag revalidation, offline fallback, and a cost-limited image memory cache
+- **SwiftData + CloudKit**, String Catalogs, Liquid Glass, zoom transitions
 
-## Project structure
+The full story of every concept and decision, with alternatives, is in the [developer guide](Docs/MovieFinder-Gelistirici-Rehberi.html) (Turkish).
+</details>
 
-```
-MovieFinder/          App screens for iOS, iPadOS, macOS and visionOS
-  App/                App entry, root tabs, menu commands
-  Browse/             Category feeds, hero carousel, poster grid
-  Detail/             Movie detail, cast and similar rows
-  Favorites/          Saved movies
-  Search/             Search screen
-  Settings/           API key entry
-  Common/             Navigation, favorite button, error states
-MovieFinderWatch/     watchOS app
-Shared/               Code shared by every target
-  Models/             Movie, MovieDetail, Page, MovieCategory
-  Networking/         TMDB service, endpoints, credentials, image pipeline, mocks
-  Persistence/        SwiftData model, repository, storage fallback
-  Stores/             Observable stores and the dependency container
-  Components/         Poster, backdrop, rating, previews
-MovieFinderTests/     Unit tests (Swift Testing)
-MovieFinderUITests/   UI tests (XCTest)
-Config/               Secrets template and entitlements
-```
-
-## Architecture
-
-MovieFinder follows the **MV** pattern. Views read `@Observable` stores straight from the environment, with no view models in between.
-
-- **Stores**: `CatalogStore` and `MovieFeed`, `MovieDetailStore` and `PersonStore` (both built on one generic `ResourceStore`), `FavoritesStore`, `SearchStore`, `CredentialsStore` and `StorageStore` own state and logic. `AppModel` creates them and injects them all.
-- **Dependencies**: every outside dependency sits behind a protocol: `MovieService`, `HTTPTransport`, `CredentialProviding`, `FavoritesRepository`, `ImageLoading` and `CacheManaging`. `AppDependencies` provides `.live()`, `.mock()`, `.preview` and `.uiTesting`.
-- **Concurrency**: Swift 6 with main-actor isolation by default. Networking uses async/await.
-- **Combine**: used where values arrive over time. Search debouncing, merging local and iCloud changes, and credential updates.
-- **Caching**: TMDB sends proper HTTP cache headers, so the app relies on them. Movie data and images each get their own disk cache (100 MB and 500 MB). Fresh responses come straight from disk. Stale ones are revalidated with ETag or Last-Modified, so nothing is downloaded again unless it changed on the server. When you're offline, the last cached copy is shown. Decoded images live in a memory cache with a size limit, and duplicate requests for the same image are merged into one.
-- **Previews**: every preview runs offline with sample data through the `.mockData` preview trait.
-
-## Tests
+<details>
+<summary><b>Tests</b></summary>
 
 ```sh
-xcodebuild test -scheme MovieFinderTests -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+xcodebuild test -scheme MovieFinderTests   -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 xcodebuild test -scheme MovieFinderUITests -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
-UI tests launch the app with `-ui-testing`, so they use sample data and never touch the network.
+Unit tests use Swift Testing. UI tests run on sample data, so they need no network. They include an accessibility audit and a Turkish run.
 
-To refresh the README screenshots with live data:
+To refresh these screenshots with live data:
 
 ```sh
 TEST_RUNNER_RUN_SCREENSHOTS=1 xcodebuild test -scheme MovieFinderUITests \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
-  -only-testing:MovieFinderUITests/ScreenshotTests
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:MovieFinderUITests/ScreenshotTests
 ```
+</details>
 
-## Attribution
+<details>
+<summary><b>Feedback</b></summary>
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+Found a problem? Use **Settings → Report a Problem** in the app, or **Help → Report a Problem…** on the Mac.
+</details>
+
+---
+
+<p align="center">
+  <sub>This product uses the TMDB API but is not endorsed or certified by TMDB.</sub>
+</p>

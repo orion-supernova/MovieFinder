@@ -11,6 +11,16 @@
         }
       }
     },
+    "A picture of the screen you were on before you opened this page." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sayfayı açmadan önce bulunduğunuz ekranın bir görüntüsü."
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "tr" : {
@@ -67,6 +77,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "API Anahtarı veya Erişim Token’ı"
+          }
+        }
+      }
+    },
+    "App Version" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama Sürümü"
+          }
+        }
+      }
+    },
+    "Attach Screenshot" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran Görüntüsü Ekle"
           }
         }
       }
@@ -137,6 +167,16 @@
         }
       }
     },
+    "Category" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategori"
+          }
+        }
+      }
+    },
     "Check your internet connection and try again." : {
       "localizations" : {
         "tr" : {
@@ -197,6 +237,36 @@
         }
       }
     },
+    "Describe what happened and what you expected" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne olduğunu ve ne beklediğinizi anlatın"
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açıklama"
+          }
+        }
+      }
+    },
+    "Device" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıt"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "tr" : {
@@ -233,6 +303,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoriler"
+          }
+        }
+      }
+    },
+    "Favorites Sync" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori Eşzamanlama"
           }
         }
       }
@@ -277,12 +357,32 @@
         }
       }
     },
+    "Idea or Suggestion" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fikir veya Öneri"
+          }
+        }
+      }
+    },
     "Images" : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Görseller"
+          }
+        }
+      }
+    },
+    "Included Automatically" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatik Olarak Eklenenler"
           }
         }
       }
@@ -417,6 +517,26 @@
         }
       }
     },
+    "OK" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
+          }
+        }
+      }
+    },
+    "Open Mail" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mail’i Aç"
+          }
+        }
+      }
+    },
     "Opens system settings, where you can choose a language just for this app." : {
       "localizations" : {
         "tr" : {
@@ -507,6 +627,26 @@
         }
       }
     },
+    "Report a Problem" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir"
+          }
+        }
+      }
+    },
+    "Report a Problem…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir…"
+          }
+        }
+      }
+    },
     "Runtime" : {
       "localizations" : {
         "tr" : {
@@ -553,6 +693,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu Aygıtta Kayıtlı"
+          }
+        }
+      }
+    },
+    "Screenshot of the screen you were on" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunduğunuz ekranın görüntüsü"
           }
         }
       }
@@ -647,6 +797,16 @@
         }
       }
     },
+    "Something Isn't Working" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Şey Çalışmıyor"
+          }
+        }
+      }
+    },
     "Something Went Wrong" : {
       "localizations" : {
         "tr" : {
@@ -667,6 +827,16 @@
         }
       }
     },
+    "Support" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destek"
+          }
+        }
+      }
+    },
     "Syncing with iCloud" : {
       "localizations" : {
         "tr" : {
@@ -677,12 +847,32 @@
         }
       }
     },
+    "System" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem"
+          }
+        }
+      }
+    },
     "Tap the heart on a movie to save it." : {
       "localizations" : {
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kaydetmek için bir filmdeki kalbe dokunun."
+          }
+        }
+      }
+    },
+    "Thanks for the Report" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildiriminiz İçin Teşekkürler"
           }
         }
       }
@@ -733,6 +923,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TMDB’den gelen yanıt okunamadı."
+          }
+        }
+      }
+    },
+    "This helps track down the problem faster. Your API key and favorites are never included." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu bilgiler sorunun daha hızlı bulunmasına yardımcı olur. API anahtarınız ve favorileriniz asla eklenmez."
           }
         }
       }
@@ -877,6 +1077,36 @@
         }
       }
     },
+    "What happened, and what did you expect instead?\n\nFor example: I tapped an actor in Dune and their page stayed empty." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne oldu, bunun yerine ne olmasını bekliyordunuz?\n\nÖrneğin: Dune’da bir oyuncuya dokundum ve sayfası boş kaldı."
+          }
+        }
+      }
+    },
+    "What Kind of Problem?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne Tür Bir Sorun?"
+          }
+        }
+      }
+    },
+    "Wrong Movie Info" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanlış Film Bilgisi"
+          }
+        }
+      }
+    },
     "You're Offline" : {
       "localizations" : {
         "tr" : {
@@ -903,6 +1133,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anahtarınız Anahtar Zinciri’nde güvenle saklanır ve yalnızca TMDB’ye gönderilir."
+          }
+        }
+      }
+    },
+    "Your message is on its way." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajınız gönderildi."
           }
         }
       }

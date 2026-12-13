@@ -10,10 +10,13 @@ struct AppDependencies {
     var syncStatus: SyncStatus
     var searchDebouncer: QueryDebouncer
     var persistence: PersistenceController?
+    var screenCapture: any ScreenCapturing = SystemScreenCapture()
+    var supportEmail = AppDependencies.supportEmail
 }
 
 extension AppDependencies {
     static let iCloudContainer = "iCloud.com.muratcankoc.MovieFinder"
+    static let supportEmail = "muratcankoc@gmail.com"
 
     static func live() -> AppDependencies {
         #if ICLOUD_SYNC
@@ -51,7 +54,8 @@ extension AppDependencies {
             favoritesRepository: InMemoryFavoritesRepository(favorites),
             syncStatus: .temporary,
             searchDebouncer: .immediate,
-            persistence: nil
+            persistence: nil,
+            screenCapture: StubScreenCapture()
         )
     }
 

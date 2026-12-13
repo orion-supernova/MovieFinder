@@ -80,6 +80,17 @@ struct SettingsView: View {
             }
 
             Section {
+                NavigationLink {
+                    ReportProblemView()
+                } label: {
+                    Label("Report a Problem", systemImage: "exclamationmark.bubble")
+                }
+                .accessibilityIdentifier("settings.reportProblem")
+            } header: {
+                Text("Support")
+            }
+
+            Section {
                 LabeledContent("Version", value: Bundle.main.displayVersion)
                 Link(destination: URL(string: "https://www.themoviedb.org")!) {
                     Label("The Movie Database", systemImage: "arrow.up.forward.app")
