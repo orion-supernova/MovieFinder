@@ -10,6 +10,8 @@ struct RootView: View {
     @State private var selection: AppTab = .category(.trending)
     @State private var sheet: RootSheet?
 
+    @Environment(FeedbackStore.self) private var feedback
+
     var body: some View {
         TabView(selection: $selection) {
             TabSection("Browse") {
@@ -44,7 +46,12 @@ struct RootView: View {
         #if os(iOS)
         .tabBarMinimizeBehavior(.onScrollDown)
         #endif
-        .environment(\.presentSheet, PresentSheetAction { sheet = $0 })
+        .environment(\.presentSheet, PresentSheetAction { newSheet in
+            if newSheet == .settings {
+                feedback.captureScreen()
+            }
+            sheet = newSheet
+        })
         .sheet(item: $sheet) { sheet in
             NavigationStack {
                 switch sheet {

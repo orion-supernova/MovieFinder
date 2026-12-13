@@ -12,6 +12,7 @@ final class AppModel {
     let search: SearchStore
     let credentials: CredentialsStore
     let storage: StorageStore
+    let feedback: FeedbackStore
     let imageLoader: any ImageLoading
 
     @ObservationIgnored private var subscription: AnyCancellable?
@@ -24,6 +25,10 @@ final class AppModel {
         search = SearchStore(service: dependencies.movieService, debouncer: dependencies.searchDebouncer)
         credentials = CredentialsStore(resolver: dependencies.credentialResolver, store: dependencies.credentialStore)
         storage = StorageStore(manager: dependencies.cacheManager)
+        let syncName = dependencies.syncStatus.diagnosticName
+        feedback = FeedbackStore(recipient: dependencies.supportEmail, capture: dependencies.screenCapture) {
+            .current(sync: syncName)
+        }
         imageLoader = dependencies.imageLoader
 
         subscription = credentials.changes.sink { [catalog, details, people] in
@@ -47,6 +52,7 @@ extension View {
             .environment(model.search)
             .environment(model.credentials)
             .environment(model.storage)
+            .environment(model.feedback)
             .environment(\.imageLoader, model.imageLoader)
     }
 }
