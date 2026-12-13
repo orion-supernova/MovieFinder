@@ -35,6 +35,7 @@ struct SearchView: View {
                 .contextMenu {
                     FavoriteButton(movie: movie)
                 }
+                .favoriteAccessibilityAction(movie)
             }
             .listStyle(.plain)
             .accessibilityIdentifier("searchResults")
@@ -81,7 +82,9 @@ private struct SearchResultRow: View {
             }
         }
         .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(movie.title)
+        .accessibilityValue(movie.accessibilitySummary)
         .accessibilityIdentifier("searchResult.\(movie.id)")
     }
 }

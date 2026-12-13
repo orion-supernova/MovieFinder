@@ -4,18 +4,21 @@ struct PosterGrid: View {
     let movies: [Movie]
     var onAppear: ((Movie) -> Void)?
 
-    static var columns: [GridItem] {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    static func columns(for dynamicTypeSize: DynamicTypeSize) -> [GridItem] {
+        let scale: CGFloat = dynamicTypeSize.isAccessibilitySize ? 1.6 : 1
         #if os(macOS)
-        [GridItem(.adaptive(minimum: 150, maximum: 210), spacing: 20, alignment: .top)]
+        return [GridItem(.adaptive(minimum: 150 * scale, maximum: 210 * scale), spacing: 20, alignment: .top)]
         #elseif os(visionOS)
-        [GridItem(.adaptive(minimum: 180, maximum: 240), spacing: 24, alignment: .top)]
+        return [GridItem(.adaptive(minimum: 180 * scale, maximum: 240 * scale), spacing: 24, alignment: .top)]
         #else
-        [GridItem(.adaptive(minimum: 104, maximum: 190), spacing: 14, alignment: .top)]
+        return [GridItem(.adaptive(minimum: 104 * scale, maximum: 190 * scale), spacing: 14, alignment: .top)]
         #endif
     }
 
     var body: some View {
-        LazyVGrid(columns: Self.columns, spacing: 24) {
+        LazyVGrid(columns: Self.columns(for: dynamicTypeSize), spacing: 24) {
             ForEach(movies) { movie in
                 NavigationLink(value: movie) {
                     PosterCard(movie: movie)
@@ -25,6 +28,7 @@ struct PosterGrid: View {
                 .contextMenu {
                     FavoriteButton(movie: movie)
                 }
+                .favoriteAccessibilityAction(movie)
                 .onAppear {
                     onAppear?(movie)
                 }
@@ -37,6 +41,8 @@ struct PosterGrid: View {
 struct PosterCard: View {
     let movie: Movie
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             PosterView(movie: movie)
@@ -48,7 +54,7 @@ struct PosterCard: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(movie.title)
                     .font(.subheadline.weight(.medium))
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2, reservesSpace: true)
 
                 HStack(spacing: 6) {
                     if let year = movie.releaseYear {
@@ -60,10 +66,13 @@ struct PosterCard: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .contentShape(.rect)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(movie.title)
+        .accessibilityValue(movie.accessibilitySummary)
         .accessibilityIdentifier("poster.\(movie.id)")
     }
 }

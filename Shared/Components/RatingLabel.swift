@@ -7,6 +7,7 @@ struct RatingLabel: View {
         Label {
             Text(rating, format: .number.precision(.fractionLength(1)))
                 .monospacedDigit()
+                .fixedSize()
         } icon: {
             Image(systemName: "star.fill")
                 .foregroundStyle(.yellow)
@@ -32,6 +33,17 @@ extension LabelStyle where Self == CompactLabelStyle {
 }
 
 extension Movie {
+    var accessibilitySummary: String {
+        var parts: [String] = []
+        if let releaseYear {
+            parts.append(releaseYear.formatted(.number.grouping(.never)))
+        }
+        if hasRating {
+            parts.append(String(localized: "Rated \(voteAverage, format: .number.precision(.fractionLength(1))) out of 10"))
+        }
+        return parts.formatted(.list(type: .and, width: .narrow))
+    }
+
     var metadataLine: String {
         [releaseYear.map(String.init), hasRating ? voteAverage.formatted(.number.precision(.fractionLength(1))) : nil]
             .compactMap(\.self)

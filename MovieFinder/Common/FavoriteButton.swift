@@ -16,7 +16,6 @@ struct FavoriteButton: View {
         } label: {
             Label(title(isFavorite: isFavorite), systemImage: isFavorite ? "heart.fill" : "heart")
                 .contentTransition(.symbolEffect(.replace))
-                .lineLimit(1)
         }
         .symbolEffect(.bounce, value: isFavorite)
         .sensoryFeedback(isFavorite ? .success : .selection, trigger: isFavorite)
@@ -31,6 +30,26 @@ struct FavoriteButton: View {
         case (false, true): "Remove from Favorites"
         case (false, false): "Add to Favorites"
         }
+    }
+}
+
+struct FavoriteAccessibilityAction: ViewModifier {
+    let movie: Movie
+
+    @Environment(FavoritesStore.self) private var favorites
+
+    func body(content: Content) -> some View {
+        content.accessibilityAction(
+            named: favorites.isFavorite(movie.id) ? Text("Remove from Favorites") : Text("Add to Favorites")
+        ) {
+            favorites.toggle(movie)
+        }
+    }
+}
+
+extension View {
+    func favoriteAccessibilityAction(_ movie: Movie) -> some View {
+        modifier(FavoriteAccessibilityAction(movie: movie))
     }
 }
 

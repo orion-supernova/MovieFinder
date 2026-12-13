@@ -80,15 +80,19 @@ private struct DetailHeader: View {
     let movie: Movie
     let detail: MovieDetail?
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         let height = headerHeight
+        let isStretchy = !reduceMotion
 
         BackdropView(movie: movie)
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipped()
             .visualEffect { content, proxy in
-                let offset = proxy.frame(in: .scrollView).minY
+                let offset = isStretchy ? proxy.frame(in: .scrollView).minY : 0
                 return content
                     .scaleEffect(offset > 0 ? 1 + offset / height : 1, anchor: .bottom)
                     .offset(y: offset > 0 ? 0 : -offset / 3)
@@ -96,8 +100,9 @@ private struct DetailHeader: View {
             .overlay {
                 LinearGradient(
                     stops: [
-                        .init(color: .clear, location: 0.35),
-                        .init(color: .black.opacity(0.85), location: 1),
+                        .init(color: .clear, location: 0.25),
+                        .init(color: .black.opacity(0.65), location: 0.6),
+                        .init(color: .black.opacity(0.9), location: 1),
                     ],
                     startPoint: .top,
                     endPoint: .bottom
@@ -105,29 +110,32 @@ private struct DetailHeader: View {
             }
             .overlay(alignment: .bottomLeading) {
                 HStack(alignment: .bottom, spacing: 16) {
-                    PosterView(movie: movie, size: .thumbnail, cornerRadius: 10)
-                        .frame(width: 96)
-                        .shadow(color: .black.opacity(0.4), radius: 12, y: 6)
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        PosterView(movie: movie, size: .thumbnail, cornerRadius: 10)
+                            .frame(width: 96)
+                            .shadow(color: .black.opacity(0.4), radius: 12, y: 6)
+                    }
 
                     VStack(alignment: .leading, spacing: 6) {
                         Text(movie.title)
                             .font(.largeTitle.bold())
                             .lineLimit(3)
                             .minimumScaleFactor(0.7)
-                            .accessibilityAddTraits(.isHeader)
 
                         if let tagline = detail?.tagline, !tagline.isEmpty {
                             Text(tagline)
                                 .font(.subheadline)
                                 .italic()
-                                .foregroundStyle(.white.opacity(0.8))
+                                .foregroundStyle(.white.opacity(0.92))
                                 .lineLimit(2)
                         }
 
                         MetadataLine(movie: movie, detail: detail)
                             .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.white.opacity(0.85))
+                            .foregroundStyle(.white.opacity(0.92))
                     }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
                 }
                 .foregroundStyle(.white)
                 .padding(20)
@@ -137,10 +145,11 @@ private struct DetailHeader: View {
 
     private var headerHeight: CGFloat {
         #if os(macOS)
-        420
+        let base: CGFloat = 420
         #else
-        460
+        let base: CGFloat = 460
         #endif
+        return dynamicTypeSize.isAccessibilitySize ? base * 1.4 : base
     }
 }
 
@@ -149,19 +158,44 @@ private struct MetadataLine: View {
     let detail: MovieDetail?
 
     var body: some View {
-        HStack(spacing: 6) {
-            if let year = movie.releaseYear {
-                Text(year, format: .number.grouping(.never))
-            }
-            if let runtime = detail?.runtime {
-                Text("·")
-                Text(Duration.seconds(runtime * 60), format: .units(allowed: [.hours, .minutes], width: .abbreviated))
-            }
-            if movie.hasRating {
-                Text("·")
-                RatingLabel(rating: movie.voteAverage)
-            }
+        Text(line)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(accessibilityText)
+    }
+
+    private var line: AttributedString {
+        var parts: [AttributedString] = []
+        if let year = movie.releaseYear {
+            parts.append(AttributedString(year.formatted(.number.grouping(.never))))
         }
+        if let runtime = detail?.runtime {
+            parts.append(AttributedString(Duration.seconds(runtime * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))))
+        }
+        if movie.hasRating {
+            var star = AttributedString("★ ")
+            star.foregroundColor = .yellow
+            parts.append(star + AttributedString(movie.voteAverage.formatted(.number.precision(.fractionLength(1)))))
+        }
+        return parts.enumerated().reduce(into: AttributedString()) { line, part in
+            if part.offset > 0 {
+                line += AttributedString("  ·  ")
+            }
+            line += part.element
+        }
+    }
+
+    private var accessibilityText: String {
+        var parts: [String] = []
+        if let year = movie.releaseYear {
+            parts.append(year.formatted(.number.grouping(.never)))
+        }
+        if let runtime = detail?.runtime {
+            parts.append(Duration.seconds(runtime * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide)))
+        }
+        if movie.hasRating {
+            parts.append(String(localized: "Rated \(movie.voteAverage, format: .number.precision(.fractionLength(1))) out of 10"))
+        }
+        return parts.formatted(.list(type: .and, width: .narrow))
     }
 }
 
@@ -169,11 +203,17 @@ private struct DetailActions: View {
     let movie: Movie
     let trailer: Video?
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     @Environment(FavoritesStore.self) private var favorites
 
     var body: some View {
         GlassGroup {
-            HStack(spacing: 12) {
+            let layout = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                : AnyLayout(HStackLayout(spacing: 12))
+
+            layout {
                 FavoriteButton(movie: movie, isCompact: true)
                     .glassProminentButtonStyle()
                     .tint(favorites.isFavorite(movie.id) ? .pink : .accentColor)
@@ -194,6 +234,8 @@ private struct DetailActions: View {
 private struct DetailFacts: View {
     let detail: MovieDetail
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if !detail.genres.isEmpty {
@@ -211,19 +253,46 @@ private struct DetailFacts: View {
                 .scrollIndicators(.hidden)
             }
 
-            Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 12) {
-                GridRow {
-                    fact("Released", value: detail.releaseDate.map { $0.formatted(date: .long, time: .omitted) })
-                    fact("Runtime", value: detail.runtime.map {
-                        Duration.seconds($0 * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
-                    })
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 12) {
+                    released
+                    runtime
+                    rating
+                    votes
                 }
-                GridRow {
-                    fact("Rating", value: detail.voteCount > 0 ? detail.voteAverage.formatted(.number.precision(.fractionLength(1))) + " / 10" : nil)
-                    fact("Votes", value: detail.voteCount > 0 ? detail.voteCount.formatted() : nil)
+            } else {
+                Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 12) {
+                    GridRow {
+                        released
+                        runtime
+                    }
+                    GridRow {
+                        rating
+                        votes
+                    }
                 }
             }
         }
+    }
+
+    private var released: some View {
+        fact("Released", value: detail.releaseDate.map { $0.formatted(date: .long, time: .omitted) })
+    }
+
+    private var runtime: some View {
+        fact("Runtime", value: detail.runtime.map {
+            Duration.seconds($0 * 60).formatted(.units(allowed: [.hours, .minutes], width: .wide))
+        })
+    }
+
+    private var rating: some View {
+        fact("Rating", value: detail.voteCount > 0
+            ? String(localized: "\(detail.voteAverage, format: .number.precision(.fractionLength(1))) / 10")
+            : nil)
+    }
+
+    private var votes: some View {
+        fact("Votes", value: detail.voteCount > 0 ? detail.voteCount.formatted() : nil)
     }
 
     private func fact(_ title: LocalizedStringKey, value: String?) -> some View {
@@ -232,7 +301,7 @@ private struct DetailFacts: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .textCase(.uppercase)
-            Text(value ?? "—")
+            Text(value ?? String(localized: "Unknown"))
                 .font(.subheadline.weight(.medium))
         }
         .accessibilityElement(children: .combine)
