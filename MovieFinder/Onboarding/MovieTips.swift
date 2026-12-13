@@ -7,7 +7,7 @@ nonisolated enum MovieTips {
     static let movieOpened = Tips.Event(id: "movieOpened")
 
     static func configure(arguments: [String] = ProcessInfo.processInfo.arguments) {
-        if arguments.contains("-ui-testing"), !arguments.contains("-show-tips") {
+        if arguments.contains("-hide-tips") || (arguments.contains("-ui-testing") && !arguments.contains("-show-tips")) {
             Tips.hideAllTipsForTesting()
         }
         if UserDefaults.standard.bool(forKey: resetPendingKey) {

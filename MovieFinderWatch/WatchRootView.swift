@@ -15,11 +15,12 @@ struct WatchFeedView: View {
     let category: MovieCategory
 
     @Environment(CatalogStore.self) private var catalog
+    @State private var path: [Movie] = []
 
     var body: some View {
         let feed = catalog.feed(for: category)
 
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if case .failed(let error) = feed.phase {
                     WatchMessageView(title: error.title, message: error.message, systemImage: error.systemImage)
@@ -43,6 +44,11 @@ struct WatchFeedView: View {
         }
         .task {
             await feed.loadIfNeeded()
+            #if DEBUG
+            if category == .trending, ProcessInfo.processInfo.arguments.contains("-open-first-movie"), let first = feed.movies.first {
+                path = [first]
+            }
+            #endif
         }
     }
 }

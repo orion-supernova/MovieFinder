@@ -11,8 +11,7 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     func testCaptureScreens() {
-        let app = XCUIApplication()
-        app.launch()
+        let app = showcaseApp()
 
         let hero = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch
         _ = hero.waitForExistence(timeout: 10)
@@ -51,8 +50,7 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     func testCaptureMoreScreens() {
-        let app = XCUIApplication()
-        app.launch()
+        let app = showcaseApp()
         _ = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch.waitForExistence(timeout: 10)
         sleep(2)
 
@@ -80,13 +78,39 @@ final class ScreenshotTests: XCTestCase {
 
     @MainActor
     func testCaptureTurkish() {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
-        app.launch()
+        let app = showcaseApp(["-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"])
 
         _ = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch.waitForExistence(timeout: 10)
         sleep(5)
         capture("09-turkish", app)
+    }
+
+    @MainActor
+    func testCaptureWelcomeAndTip() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-onboarding.welcomeCompleted", "NO", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let continueButton = app.buttons["welcome.continue"].firstMatch
+        guard continueButton.waitForExistence(timeout: 10) else { return }
+        sleep(1)
+        capture("00-welcome", app)
+
+        continueButton.tap()
+        _ = app.descendants(matching: .any).matching(identifier: "feed.trending").firstMatch.waitForExistence(timeout: 10)
+        sleep(5)
+        capture("00b-tip", app)
+    }
+
+    @MainActor
+    private func showcaseApp(_ arguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-onboarding.welcomeCompleted", "YES", "-hide-tips", "YES", "-ApplePersistenceIgnoreState", "YES"] + arguments
+        if !arguments.contains("-AppleLanguages") {
+            app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        }
+        app.launch()
+        return app
     }
 
     @MainActor
@@ -95,12 +119,19 @@ final class ScreenshotTests: XCTestCase {
         if tabBarButton.exists {
             return tabBarButton
         }
-        return app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title)).firstMatch
+        return app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@ OR value == %@ OR title == %@", title, title, title))
+            .firstMatch
     }
 
     @MainActor
     private func capture(_ name: String, _ app: XCUIApplication) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+        #if os(macOS)
+        let screenshot = app.windows.firstMatch.screenshot()
+        #else
+        let screenshot = app.screenshot()
+        #endif
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)

@@ -4,15 +4,25 @@ struct CategoryView: View {
     let category: MovieCategory
 
     @Environment(CatalogStore.self) private var catalog
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationStack {
-            FeedView(feed: catalog.feed(for: category))
+        let feed = catalog.feed(for: category)
+
+        NavigationStack(path: $path) {
+            FeedView(feed: feed)
                 .navigationTitle(Text(category.title))
                 .hidesToolbarTitleOnMac()
                 .movieDestinations()
                 .settingsToolbarButton()
         }
+        #if DEBUG
+        .onChange(of: feed.movies.first) { _, first in
+            if category == .trending, path.isEmpty, let first, ProcessInfo.processInfo.arguments.contains("-open-first-movie") {
+                path.append(first)
+            }
+        }
+        #endif
     }
 }
 
