@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Docs/Images/icon.png" width="128" alt="MovieFinder icon">
+</p>
+
 <h1 align="center">MovieFinder</h1>
 
 <p align="center">
@@ -18,8 +22,21 @@
   <img src="Docs/Images/iphone-search.png" width="200" alt="Search">
 </p>
 
+<h3 align="center">On your Mac</h3>
+
 <p align="center">
-  <img src="Docs/Images/mac-trending.jpg" width="820" alt="MovieFinder on Mac">
+  <img src="Docs/Images/mac-detail.jpg" width="820" alt="Movie details on Mac">
+</p>
+<p align="center">
+  <img src="Docs/Images/mac-trending.jpg" width="820" alt="Trending on Mac">
+</p>
+
+<h3 align="center">On your wrist</h3>
+
+<p align="center">
+  <img src="Docs/Images/watch-trending.png" width="190" alt="Trending on Apple Watch">
+  &nbsp;&nbsp;
+  <img src="Docs/Images/watch-detail.png" width="190" alt="Movie on Apple Watch">
 </p>
 
 ## Highlights
@@ -29,12 +46,14 @@
 | 🔥 **Trending, Popular, Top Rated** | Fresh every day, with a hero carousel and endless scrolling |
 | 🎬 **Rich details** | Cast, trailers, similar movies. Tap any actor to see their films |
 | ❤️ **Favorites everywhere** | Synced with iCloud across iPhone, iPad, Mac and Watch |
+| 👋 **A friendly first run** | One welcome screen that connects your key, then tips right where you need them |
 | ⚡️ **Fast, even offline** | Smart caching only downloads what changed |
 | ♿️ **Made for everyone** | VoiceOver, Dynamic Type and Reduce Motion, checked with Apple's audit |
 | 🇹🇷 **Speaks your language** | English and Turkish, with movie info in your language |
 
 <p align="center">
-  <img src="Docs/Images/iphone-favorites.png" width="200" alt="Favorites">
+  <img src="Docs/Images/iphone-welcome.png" width="200" alt="Welcome">
+  <img src="Docs/Images/iphone-tip.png" width="200" alt="Tip">
   <img src="Docs/Images/iphone-settings.png" width="200" alt="Settings">
   <img src="Docs/Images/iphone-turkish.png" width="200" alt="Turkish">
 </p>
@@ -43,7 +62,7 @@
 
 1. Get a free API key from [TMDB](https://www.themoviedb.org/settings/api).
 2. Open `MovieFinder.xcodeproj` in Xcode 27 and press **⌘R**.
-3. Paste your key when the app asks for it.
+3. Paste your key on the welcome screen.
 
 <details>
 <summary><b>Step-by-step: getting a TMDB key</b></summary>
