@@ -9,6 +9,7 @@ final class AppModel {
     let details: MovieDetailStore
     let people: PersonStore
     let favorites: FavoritesStore
+    let cloudSync: CloudSyncStore
     let search: SearchStore
     let credentials: CredentialsStore
     let storage: StorageStore
@@ -26,9 +27,15 @@ final class AppModel {
         search = SearchStore(service: dependencies.movieService, debouncer: dependencies.searchDebouncer)
         credentials = CredentialsStore(resolver: dependencies.credentialResolver, store: dependencies.credentialStore)
         storage = StorageStore(manager: dependencies.cacheManager)
-        let syncName = dependencies.syncStatus.diagnosticName
+        let cloudSync = CloudSyncStore(
+            service: dependencies.cloudSync,
+            favorites: favorites,
+            defaults: dependencies.defaults,
+            openStorage: dependencies.openFavoritesStorage
+        )
+        self.cloudSync = cloudSync
         feedback = FeedbackStore(recipient: dependencies.supportEmail, capture: dependencies.screenCapture) {
-            .current(sync: syncName)
+            .current(sync: cloudSync.diagnosticName)
         }
         imageLoader = dependencies.imageLoader
         let service = dependencies.movieService
@@ -54,6 +61,7 @@ extension View {
             .environment(model.details)
             .environment(model.people)
             .environment(model.favorites)
+            .environment(model.cloudSync)
             .environment(model.search)
             .environment(model.credentials)
             .environment(model.storage)

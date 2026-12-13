@@ -48,18 +48,15 @@ struct PersistenceController {
     static func make(_ mode: Mode, cloud: CloudAvailability = .system) -> PersistenceController {
         switch mode {
         case .automatic(let cloudContainer):
-            if let cloudContainer, cloud.canSync(cloudContainer),
-               let container = try? container(cloudKit: .private(cloudContainer)) {
-                return PersistenceController(container: container, syncStatus: .iCloud)
+            if let cloudContainer, cloud.canSync(cloudContainer), let controller = iCloud(cloudContainer) {
+                return controller
             }
             return make(.local, cloud: cloud)
         case .local:
-            do {
-                return PersistenceController(container: try container(cloudKit: .none), syncStatus: .local)
-            } catch {
-                logger.error("Falling back to in-memory storage: \(error.localizedDescription)")
-                return make(.inMemory, cloud: cloud)
+            if let controller = device() {
+                return controller
             }
+            return make(.inMemory, cloud: cloud)
         case .inMemory:
             let configuration = ModelConfiguration("Favorites", schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
             let container = try! ModelContainer(for: schema, configurations: configuration)
@@ -67,8 +64,23 @@ struct PersistenceController {
         }
     }
 
-    private static func container(cloudKit: ModelConfiguration.CloudKitDatabase) throws -> ModelContainer {
-        let configuration = ModelConfiguration("Favorites", schema: schema, cloudKitDatabase: cloudKit)
-        return try ModelContainer(for: schema, configurations: configuration)
+    static func iCloud(_ cloudContainer: String) -> PersistenceController? {
+        do {
+            let configuration = ModelConfiguration("CloudFavorites", schema: schema, cloudKitDatabase: .private(cloudContainer))
+            return PersistenceController(container: try ModelContainer(for: schema, configurations: configuration), syncStatus: .iCloud)
+        } catch {
+            logger.error("Couldn't open the iCloud store: \(error.localizedDescription)")
+            return nil
+        }
+    }
+
+    static func device() -> PersistenceController? {
+        do {
+            let configuration = ModelConfiguration("Favorites", schema: schema, cloudKitDatabase: .none)
+            return PersistenceController(container: try ModelContainer(for: schema, configurations: configuration), syncStatus: .local)
+        } catch {
+            logger.error("Falling back to in-memory storage: \(error.localizedDescription)")
+            return nil
+        }
     }
 }
