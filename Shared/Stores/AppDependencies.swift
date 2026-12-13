@@ -60,7 +60,10 @@ extension AppDependencies {
         .mock()
     }
 
-    static func forCurrentProcess() -> AppDependencies {
-        ProcessInfo.processInfo.arguments.contains("-ui-testing") ? .uiTesting : .live()
+    static func forCurrentProcess(_ process: ProcessInfo = .processInfo) -> AppDependencies {
+        if process.arguments.contains("-ui-testing") || process.environment["XCTestConfigurationFilePath"] != nil {
+            return .uiTesting
+        }
+        return .live()
     }
 }
