@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct CastRow: View {
     let cast: [CastMember]
@@ -6,6 +7,7 @@ struct CastRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader("Cast")
+                .popoverTip(CastTip(), arrowEdge: .bottom)
 
             ScrollView(.horizontal) {
                 LazyHStack(alignment: .top, spacing: 16) {

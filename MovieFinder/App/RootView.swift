@@ -11,6 +11,7 @@ struct RootView: View {
     @State private var sheet: RootSheet?
 
     @Environment(FeedbackStore.self) private var feedback
+    @Environment(OnboardingStore.self) private var onboarding
 
     var body: some View {
         TabView(selection: $selection) {
@@ -57,7 +58,15 @@ struct RootView: View {
                 switch sheet {
                 case .settings: SettingsView()
                 case .apiKey: APIKeyView()
+                case .welcome: WelcomeView()
                 }
+            }
+        }
+        .onChange(of: onboarding.isWelcomePresented, initial: true) { _, isPresented in
+            if isPresented {
+                sheet = .welcome
+            } else if sheet == .welcome {
+                sheet = nil
             }
         }
     }
@@ -66,6 +75,7 @@ struct RootView: View {
 enum RootSheet: String, Identifiable {
     case settings
     case apiKey
+    case welcome
 
     var id: Self { self }
 }

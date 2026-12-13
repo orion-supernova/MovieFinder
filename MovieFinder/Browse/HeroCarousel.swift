@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct HeroCarousel: View {
     let movies: [Movie]
@@ -12,6 +13,7 @@ struct HeroCarousel: View {
                     NavigationLink(value: movie) {
                         HeroCard(movie: movie)
                     }
+                    .popoverTip(movie.id == movies.first?.id ? swipeTip : nil, arrowEdge: .bottom)
                     .buttonStyle(.plain)
                     .movieTransitionSource(movie)
                     .contextMenu {
@@ -32,7 +34,14 @@ struct HeroCarousel: View {
         .scrollTargetBehavior(.viewAligned)
         .scrollIndicators(.hidden)
         .scrollClipDisabled()
+        .onScrollPhaseChange { _, phase in
+            if phase == .interacting {
+                swipeTip.invalidate(reason: .actionPerformed)
+            }
+        }
     }
+
+    private var swipeTip: HeroSwipeTip { HeroSwipeTip() }
 }
 
 struct HeroCard: View {

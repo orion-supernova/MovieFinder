@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct PersonDetailView: View {
     let member: CastMember
@@ -44,6 +45,7 @@ struct PersonDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: member.id) {
+            CastTip().invalidate(reason: .actionPerformed)
             await store.load(member.id)
         }
         .accessibilityIdentifier("person.\(member.id)")

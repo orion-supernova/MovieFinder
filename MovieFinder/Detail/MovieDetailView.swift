@@ -1,4 +1,5 @@
 import SwiftUI
+import TipKit
 
 struct MovieDetailView: View {
     let movie: Movie
@@ -71,6 +72,7 @@ struct MovieDetailView: View {
             }
         }
         .task(id: movie.id) {
+            await MovieTips.movieOpened.donate()
             await store.load(movie.id)
         }
     }
