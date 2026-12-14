@@ -1,7 +1,4 @@
 {
-  "fill" : {
-    "automatic-gradient" : "extended-srgb:1.00000,0.62745,0.19608,1.00000"
-  },
   "groups" : [
     {
       "layers" : [
@@ -40,7 +37,21 @@
               0,
               -36
             ]
-          }
+          },
+          "fill-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : {
+                "solid" : "extended-srgb:1.00000,0.81961,0.36078,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "extended-srgb:0.70000,0.70000,0.70000,1.00000"
+              }
+            }
+          ]
         }
       ],
       "name" : "Popcorn",
@@ -59,5 +70,21 @@
       "watchOS"
     ],
     "squares" : "shared"
-  }
+  },
+  "fill-specializations" : [
+    {
+      "value" : {
+        "automatic-gradient" : "extended-srgb:1.00000,0.62745,0.19608,1.00000"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "extended-srgb:0.17255,0.10588,0.06667,1.00000",
+          "extended-srgb:0.05098,0.03529,0.03137,1.00000"
+        ]
+      }
+    }
+  ]
 }
