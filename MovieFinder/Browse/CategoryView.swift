@@ -43,6 +43,14 @@ struct FeedView: View {
         tips.currentTip as? any AnimatedTip
     }
 
+    private func arrowEdge(for tip: any AnimatedTip) -> Edge? {
+        switch tip.motion {
+        case .swipe: .top
+        case .scroll: .bottom
+        case .tap, .hold: nil
+        }
+    }
+
     var body: some View {
         Group {
             if case .failed(let error) = feed.phase {
@@ -64,7 +72,7 @@ struct FeedView: View {
                             HeroCarousel(movies: Array(feed.movies.prefix(heroCount)), tip: currentTip as? HeroSwipeTip)
 
                             if let currentTip {
-                                TipView(currentTip, arrowEdge: currentTip is HeroSwipeTip ? .top : .bottom)
+                                TipView(currentTip, arrowEdge: arrowEdge(for: currentTip))
                                     .padding(.horizontal, 20)
                                     .padding(.vertical, -12)
                                     .id(currentTip.id)
