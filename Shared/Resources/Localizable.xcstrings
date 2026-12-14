@@ -1,0 +1,1612 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ / 10" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / 10"
+          }
+        }
+      }
+    },
+    "A picture of the screen you were on before you opened this page." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sayfayı açmadan önce bulunduğunuz ekranın bir görüntüsü."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakkında"
+          }
+        }
+      }
+    },
+    "Add API Key" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Anahtarı Ekle"
+          }
+        }
+      }
+    },
+    "Add to Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilere Ekle"
+          }
+        }
+      }
+    },
+    "Add your TMDB API key to start browsing movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmlere göz atmaya başlamak için TMDB API anahtarınızı ekleyin."
+          }
+        }
+      }
+    },
+    "API Key" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Anahtarı"
+          }
+        }
+      }
+    },
+    "API Key or Read Access Token" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Anahtarı veya Erişim Token’ı"
+          }
+        }
+      }
+    },
+    "App Version" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama Sürümü"
+          }
+        }
+      }
+    },
+    "Attach Screenshot" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekran Görüntüsü Ekle"
+          }
+        }
+      }
+    },
+    "Biography" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografi"
+          }
+        }
+      }
+    },
+    "Born %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğum: %@"
+          }
+        }
+      }
+    },
+    "Born %@ (age %lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Born %1$@ (age %2$lld)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğum: %1$@ (%2$lld yaşında)"
+          }
+        }
+      }
+    },
+    "Browse" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keşfet"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
+        }
+      }
+    },
+    "Cast" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncular"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategori"
+          }
+        }
+      }
+    },
+    "Check the spelling or try a new search." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yazımı kontrol edin ya da yeni bir arama yapın."
+          }
+        }
+      }
+    },
+    "Check your internet connection and try again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İnternet bağlantınızı kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Checking iCloud…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud denetleniyor…"
+          }
+        }
+      }
+    },
+    "Choose a language just for this app in system settings. Tips come back the next time you open the app." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem ayarlarından yalnızca bu uygulama için dil seçebilirsiniz. İpuçları uygulamayı bir sonraki açışınızda yeniden görünür."
+          }
+        }
+      }
+    },
+    "Clear Cache" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbelleği Temizle"
+          }
+        }
+      }
+    },
+    "Clear Cache?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbellek temizlensin mi?"
+          }
+        }
+      }
+    },
+    "Connect and Continue" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlan ve Devam Et"
+          }
+        }
+      }
+    },
+    "Connect to TMDB" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB’ye Bağlanın"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlı"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devam"
+          }
+        }
+      }
+    },
+    "Crowd favorites right now" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şu sıralar herkesin sevdikleri"
+          }
+        }
+      }
+    },
+    "Describe what happened and what you expected" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne olduğunu ve ne beklediğinizi anlatın"
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açıklama"
+          }
+        }
+      }
+    },
+    "Device" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıt"
+          }
+        }
+      }
+    },
+    "Discover What's Trending" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündemdekileri Keşfedin"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitti"
+          }
+        }
+      }
+    },
+    "Explore the Cast" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncuları Keşfedin"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori"
+          }
+        }
+      }
+    },
+    "Favorited" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerde"
+          }
+        }
+      }
+    },
+    "Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler"
+          }
+        }
+      }
+    },
+    "Favorites can't be saved right now and will be gone when you quit." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler şu anda kaydedilemiyor ve uygulamadan çıkınca kaybolacak."
+          }
+        }
+      }
+    },
+    "Favorites stay up to date on all your devices." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler tüm aygıtlarınızda güncel kalır."
+          }
+        }
+      }
+    },
+    "Favorites Sync" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori Eşzamanlama"
+          }
+        }
+      }
+    },
+    "Favorites sync when you're back online." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favoriler yeniden çevrimiçi olduğunuzda eşzamanlanır."
+          }
+        }
+      }
+    },
+    "Filmography" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmografi"
+          }
+        }
+      }
+    },
+    "Find a Movie" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film Bulun"
+          }
+        }
+      }
+    },
+    "Free up iCloud storage to keep syncing. New favorites are saved on this device until then." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlamaya devam etmek için iCloud'da yer açın. O zamana kadar yeni favoriler bu aygıtta saklanır."
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genel"
+          }
+        }
+      }
+    },
+    "Get a Free API Key" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz API Anahtarı Alın"
+          }
+        }
+      }
+    },
+    "iCloud is limited on this device, so favorites are saved here only." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta iCloud kısıtlı, bu yüzden favoriler yalnızca burada saklanır."
+          }
+        }
+      }
+    },
+    "iCloud Is Off" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kapalı"
+          }
+        }
+      }
+    },
+    "iCloud Is Restricted" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kısıtlı"
+          }
+        }
+      }
+    },
+    "iCloud Is Unavailable" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Kullanılamıyor"
+          }
+        }
+      }
+    },
+    "iCloud Storage Is Full" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Saklama Alanı Dolu"
+          }
+        }
+      }
+    },
+    "Idea or Suggestion" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fikir veya Öneri"
+          }
+        }
+      }
+    },
+    "Images" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görseller"
+          }
+        }
+      }
+    },
+    "Included Automatically" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatik Olarak Eklenenler"
+          }
+        }
+      }
+    },
+    "Invalid API Key" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçersiz API Anahtarı"
+          }
+        }
+      }
+    },
+    "Keep Your Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerinizi Saklayın"
+          }
+        }
+      }
+    },
+    "Known For" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öne Çıkan Filmleri"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil"
+          }
+        }
+      }
+    },
+    "Last synced %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son eşzamanlama: %@"
+          }
+        }
+      }
+    },
+    "Loading movies" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmler yükleniyor"
+          }
+        }
+      }
+    },
+    "Meet the Cast" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oyuncularla Tanışın"
+          }
+        }
+      }
+    },
+    "More Like This" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzer Filmler"
+          }
+        }
+      }
+    },
+    "Movie Data" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film Verileri"
+          }
+        }
+      }
+    },
+    "MovieFinder uses The Movie Database. Paste your free API key to get started." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MovieFinder, The Movie Database’i kullanır. Başlamak için ücretsiz API anahtarınızı yapıştırın."
+          }
+        }
+      }
+    },
+    "Movies" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filmler"
+          }
+        }
+      }
+    },
+    "Movies you love will appear here. Tap the heart on any movie to save it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sevdiğiniz filmler burada görünür. Kaydetmek için herhangi bir filmdeki kalbe dokunun."
+          }
+        }
+      }
+    },
+    "No Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favori Yok"
+          }
+        }
+      }
+    },
+    "No Favorites Yet" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz Favori Yok"
+          }
+        }
+      }
+    },
+    "No Results" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sonuç Yok"
+          }
+        }
+      }
+    },
+    "Not Found" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunamadı"
+          }
+        }
+      }
+    },
+    "Not Saved" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydedilmedi"
+          }
+        }
+      }
+    },
+    "Not Set" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlanmadı"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamam"
+          }
+        }
+      }
+    },
+    "Open Mail" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mail’i Aç"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar'ı Aç"
+          }
+        }
+      }
+    },
+    "Opens system settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem ayarlarını açar"
+          }
+        }
+      }
+    },
+    "Popular" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler"
+          }
+        }
+      }
+    },
+    "Posters and movie data are kept so they load instantly and work offline. They download again when needed." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afişler ve film verileri anında açılması ve çevrimdışıyken de görüntülenebilmesi için saklanır. Gerektiğinde yeniden indirilir."
+          }
+        }
+      }
+    },
+    "Quick Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hızlı Favoriler"
+          }
+        }
+      }
+    },
+    "Rated %@ out of 10" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 üzerinden %@ puan"
+          }
+        }
+      }
+    },
+    "Rating" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puan"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yenile"
+          }
+        }
+      }
+    },
+    "Released" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vizyon Tarihi"
+          }
+        }
+      }
+    },
+    "Remove from Favorites" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerden Çıkar"
+          }
+        }
+      }
+    },
+    "Remove Saved Key" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı Anahtarı Kaldır"
+          }
+        }
+      }
+    },
+    "Report a Problem" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir"
+          }
+        }
+      }
+    },
+    "Report a Problem…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorun Bildir…"
+          }
+        }
+      }
+    },
+    "Runtime" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Süre"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydet"
+          }
+        }
+      }
+    },
+    "Save movies you love. They sync across your devices with iCloud." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sevdiğiniz filmleri kaydedin. iCloud ile tüm aygıtlarınızda eşzamanlanır."
+          }
+        }
+      }
+    },
+    "Saved Movies" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kayıtlı Filmler"
+          }
+        }
+      }
+    },
+    "Saved on This Device" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Aygıtta Kayıtlı"
+          }
+        }
+      }
+    },
+    "Screenshot of the screen you were on" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulunduğunuz ekranın görüntüsü"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ara"
+          }
+        }
+      }
+    },
+    "Search across millions of movies on TMDB." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB’deki milyonlarca film arasında arama yapın."
+          }
+        }
+      }
+    },
+    "Search Movies" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film Ara"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paylaş"
+          }
+        }
+      }
+    },
+    "Show Less" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Az Göster"
+          }
+        }
+      }
+    },
+    "Show More" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devamını Göster"
+          }
+        }
+      }
+    },
+    "Show Welcome and Tips Again" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karşılama ve İpuçlarını Yeniden Göster"
+          }
+        }
+      }
+    },
+    "Shows movie details" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Film ayrıntılarını gösterir"
+          }
+        }
+      }
+    },
+    "Shows movies with %@" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ adlı kişinin filmlerini gösterir"
+          }
+        }
+      }
+    },
+    "Sign in to iCloud to sync favorites across your devices. Until then, they're saved on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorileri aygıtlarınız arasında eşzamanlamak için iCloud'a giriş yapın. O zamana kadar bu aygıtta saklanırlar."
+          }
+        }
+      }
+    },
+    "Slow Down" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biraz Yavaşlayın"
+          }
+        }
+      }
+    },
+    "Something Isn't Working" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Şey Çalışmıyor"
+          }
+        }
+      }
+    },
+    "Something Went Wrong" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir Sorun Oluştu"
+          }
+        }
+      }
+    },
+    "Something went wrong while syncing. Your favorites are safe on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlama sırasında bir sorun oluştu. Favorileriniz bu aygıtta güvende."
+          }
+        }
+      }
+    },
+    "Speak or scribble a title." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir film adı söyleyin ya da yazın."
+          }
+        }
+      }
+    },
+    "Storage" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depolama"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destek"
+          }
+        }
+      }
+    },
+    "Swipe for More" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazlası İçin Kaydırın"
+          }
+        }
+      }
+    },
+    "Swipe sideways through today's biggest movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günün en çok konuşulan filmleri arasında yana kaydırın."
+          }
+        }
+      }
+    },
+    "Sync Paused" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamanlama Duraklatıldı"
+          }
+        }
+      }
+    },
+    "Syncing with iCloud" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ile eşzamanlanıyor"
+          }
+        }
+      }
+    },
+    "Syncing with iCloud…" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ile eşzamanlanıyor…"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem"
+          }
+        }
+      }
+    },
+    "Tap any actor to see their biography and movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografisini ve filmlerini görmek için herhangi bir oyuncuya dokunun."
+          }
+        }
+      }
+    },
+    "Tap anyone in the cast to see their biography and movies." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyografisini ve filmlerini görmek için oyunculardan birine dokunun."
+          }
+        }
+      }
+    },
+    "Tap the heart on a movie to save it." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydetmek için bir filmdeki kalbe dokunun."
+          }
+        }
+      }
+    },
+    "Thanks for the Report" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildiriminiz İçin Teşekkürler"
+          }
+        }
+      }
+    },
+    "That doesn't look like a valid key." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu, geçerli bir anahtara benzemiyor."
+          }
+        }
+      }
+    },
+    "The highest rated films of all time" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm zamanların en yüksek puanlı filmleri"
+          }
+        }
+      }
+    },
+    "The Movie Database" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Movie Database"
+          }
+        }
+      }
+    },
+    "The request couldn't be completed. Try again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstek tamamlanamadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
+    "The response from TMDB couldn't be read." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB’den gelen yanıt okunamadı."
+          }
+        }
+      }
+    },
+    "This helps track down the problem faster. Your API key and favorites are never included." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu bilgiler sorunun daha hızlı bulunmasına yardımcı olur. API anahtarınız ve favorileriniz asla eklenmez."
+          }
+        }
+      }
+    },
+    "This movie isn't available anymore." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu film artık mevcut değil."
+          }
+        }
+      }
+    },
+    "This product uses the TMDB API but is not endorsed or certified by TMDB." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır."
+          }
+        }
+      }
+    },
+    "This version of the app doesn't sync with iCloud." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın bu sürümü iCloud ile eşzamanlanmıyor."
+          }
+        }
+      }
+    },
+    "TMDB" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB"
+          }
+        }
+      }
+    },
+    "TMDB didn't accept this key. Check it and try again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB bu anahtarı kabul etmedi. Kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "TMDB didn't accept your API key. Check it and try again." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB API anahtarınızı kabul etmedi. Anahtarı kontrol edip yeniden deneyin."
+          }
+        }
+      }
+    },
+    "TMDB is having trouble right now. Try again later." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TMDB şu anda sorun yaşıyor. Daha sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Too many requests. Try again in a moment." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çok fazla istek gönderildi. Birazdan yeniden deneyin."
+          }
+        }
+      }
+    },
+    "Top Rated" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Yüksek Puanlılar"
+          }
+        }
+      }
+    },
+    "Touch and hold any poster to add it to your favorites." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorilerinize eklemek için herhangi bir afişe dokunup basılı tutun."
+          }
+        }
+      }
+    },
+    "Trailer" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragman"
+          }
+        }
+      }
+    },
+    "Trending" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündemde"
+          }
+        }
+      }
+    },
+    "Trending, popular and top rated movies, fresh every day." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gündemdeki, popüler ve en yüksek puanlı filmler, her gün yenilenir."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden Dene"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmiyor"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sürüm"
+          }
+        }
+      }
+    },
+    "Votes" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oy Sayısı"
+          }
+        }
+      }
+    },
+    "Waiting for Network" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ağ Bekleniyor"
+          }
+        }
+      }
+    },
+    "Welcome to MovieFinder" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MovieFinder’a Hoş Geldiniz"
+          }
+        }
+      }
+    },
+    "What everyone is watching today" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugün herkesin izledikleri"
+          }
+        }
+      }
+    },
+    "What happened, and what did you expect instead?\n\nFor example: I tapped an actor in Dune and their page stayed empty." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne oldu, bunun yerine ne olmasını bekliyordunuz?\n\nÖrneğin: Dune’da bir oyuncuya dokundum ve sayfası boş kaldı."
+          }
+        }
+      }
+    },
+    "What Kind of Problem?" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne Tür Bir Sorun?"
+          }
+        }
+      }
+    },
+    "Wrong Movie Info" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanlış Film Bilgisi"
+          }
+        }
+      }
+    },
+    "You're Offline" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çevrimdışısınız"
+          }
+        }
+      }
+    },
+    "Your Apple Account needs attention. Check iCloud in Settings. Until then, favorites are saved on this device." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Hesabınızın ilgilenmeniz gereken bir durumu var. Ayarlar'da iCloud'u kontrol edin. O zamana kadar favoriler bu aygıtta saklanır."
+          }
+        }
+      }
+    },
+    "Your favorites and API key are kept." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Favorileriniz ve API anahtarınız silinmez."
+          }
+        }
+      }
+    },
+    "Your key is stored securely in the Keychain and is only sent to TMDB." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarınız Anahtar Zinciri’nde güvenle saklanır ve yalnızca TMDB’ye gönderilir."
+          }
+        }
+      }
+    },
+    "Your message is on its way." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesajınız gönderildi."
+          }
+        }
+      }
+    },
+    "Scroll for More" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha Fazlası İçin Kaydırın"
+          }
+        }
+      }
+    },
+    "Scroll down to keep discovering. More movies load as you go." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keşfetmeye devam etmek için aşağı kaydırın. Kaydırdıkça yeni filmler yüklenir."
+          }
+        }
+      }
+    },
+    "Tap for Details" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayrıntılar İçin Dokunun"
+          }
+        }
+      }
+    },
+    "Tap any poster to see the story, cast and trailer." : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuyu, oyuncuları ve fragmanı görmek için bir afişe dokunun."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapat"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
