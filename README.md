@@ -169,6 +169,33 @@ The app checks, in order: `TMDB_API_KEY` environment variable → Keychain → `
 </details>
 
 <details>
+<summary><b>Running on your own iPhone</b></summary>
+
+The simulator needs nothing extra. A real device needs signing, and because the app uses iCloud, it needs a paid Apple Developer account. A free personal team can't use iCloud: in that case build without iCloud (see below).
+
+1. **Sign in to Xcode.** Open **Xcode › Settings › Accounts**, press **+** and add your Apple Account.
+2. **Pick your team.** Select the **MovieFinder** target, open **Signing & Capabilities** and choose your team. Leave **Automatically manage signing** on. Do the same for **MovieFinderWatch**.
+3. **Prepare the iPhone.** Connect it with a cable, unlock it and tap **Trust**. Then turn on **Settings › Privacy & Security › Developer Mode**. The iPhone restarts once.
+4. **Run.** Choose your iPhone at the top of the Xcode window and press **⌘R**. On the first run Xcode registers the App ID, the iCloud container and push notifications in your account, and makes a matching provisioning profile. You don't need to open the developer website.
+5. **Check iCloud.** The iPhone must be signed in to iCloud. In the app, open **Settings**: the Favorites section should say **Last synced…** after a moment.
+
+From the terminal, the same build, install and launch:
+
+```sh
+xcrun devicectl list devices                     # find your iPhone's identifier
+xcodebuild build -scheme MovieFinder -destination "id=<device-id>" \
+  -derivedDataPath build -allowProvisioningUpdates
+xcrun devicectl device install app --device <device-id> \
+  build/Build/Products/Debug-iphoneos/MovieFinder.app
+xcrun devicectl device process launch --device <device-id> com.muratcankoc.MovieFinder
+```
+
+`-allowProvisioningUpdates` is what lets Xcode create the App ID, container and profile for you. It still needs the account from step 1.
+
+If the build says the profile **doesn't include the iCloud capability**, Xcode isn't signed in yet or isn't allowed to update provisioning: go back to step 1, or run once from Xcode with ⌘R.
+</details>
+
+<details>
 <summary><b>Using your own iCloud container</b></summary>
 
 Favorites use the CloudKit container `iCloud.com.muratcankoc.MovieFinder`. For another team, change the bundle identifiers and the container in `Config/MovieFinder.entitlements` and `AppDependencies.iCloudContainer`. To build without iCloud, remove `CODE_SIGN_ENTITLEMENTS` and the `ICLOUD_SYNC` condition.
