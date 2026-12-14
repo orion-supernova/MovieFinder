@@ -1776,7 +1776,15 @@ if let tip = tips.currentTip {
 }
 ...
 if let currentTip {
-    TipView(currentTip, arrowEdge: currentTip is HeroSwipeTip ? .top : .bottom)
+    TipView(currentTip, arrowEdge: arrowEdge(for: currentTip))
+}
+
+private func arrowEdge(for tip: any AnimatedTip) -&gt; Edge? {
+    switch tip.motion {
+    case .swipe: .top
+    case .scroll: .bottom
+    case .tap, .hold: nil
+    }
 }</code></pre><br><span class="path">MovieFinder/Onboarding/MovieTips.swift</span><pre><code>struct FavoriteHoldTip: AnimatedTip {
     ...
     var rules: [Rule] {
@@ -1789,7 +1797,7 @@ if let currentTip {
     await store.load(movie.id)
 }</code></pre></div>
 <div class="callout"><span class="pill here">Bizde</span><div>Beş adımlık kısa bir tur var ve her adım bir öncekinin yapılmasını bekliyor: vitrinde “Kaydırarak Daha Fazlası” (ilk kaydırmada kayboluyor), listede “Daha Fazlası İçin Kaydırın” (aşağı kaydırınca), ilk afişte “Ayrıntılar İçin Dokunun” (bir film açılınca), film ekranında “Oyuncularla Tanışın” (bir oyuncu açılınca) ve iki film açıldıktan sonra “Hızlı Favoriler” (ilk favoride). Akıştaki ilk dördü ve sonuncusu tek bir <code>TipGroup</code>'ta; oyuncu ipucu ayrı bir ekranda olduğu için kendi kuralıyla çalışıyor. Hepsi karşılama ekranı bitmeden görünmüyor.</div></div>
-<div class="callout"><span class="pill change">İlk denemede</span><div>İpuçları <code>popoverTip</code> ile balon olarak çıkıyordu ve üç sorun yaşadık. Birincisi, “Hızlı Favoriler” ile “Kaydırarak Daha Fazlası” aynı anda uygun olunca ikisi yarışıyordu; <code>TipGroup</code> bunu çözdü. İkincisi, balon ilk dokunuşu kendini kapatmak için yutuyor: “Ayrıntılar İçin Dokunun” derken afişe dokunan kullanıcı filme gitmiyor, sadece balonu kapatıyordu. Üçüncüsü, sıradaki balon, bağlandığı afiş ekranın dışındayken ya da üstte bir film açıkken gelirse hiç açılmıyor ve bir daha denenmiyordu. Sayfanın içine yerleşen <code>TipView</code>'a geçince üçü de ortadan kalktı: hiçbir şeyin üstünü örtmüyor, dokunmaları engellemiyor ve görünmesi için bir “sunum” anı gerekmiyor. Ayrıca derleyici <code>#Rule</code> içinde “main actor'e bağlı özellik izole olmayan yerden okunamaz” dedi; TipKit kuralları arka planda değerlendiriyor. Çözüm <code>Shape</code>'te yaptığımızın aynısı: <code>MovieTips</code>'i ve <code>AnimatedTip</code> protokolünü <code>nonisolated</code> yaptık.</div></div>
+<div class="callout"><span class="pill change">İlk denemede</span><div>İpuçları <code>popoverTip</code> ile balon olarak çıkıyordu ve üç sorun yaşadık. Birincisi, “Hızlı Favoriler” ile “Kaydırarak Daha Fazlası” aynı anda uygun olunca ikisi yarışıyordu; <code>TipGroup</code> bunu çözdü. İkincisi, balon ilk dokunuşu kendini kapatmak için yutuyor: “Ayrıntılar İçin Dokunun” derken afişe dokunan kullanıcı filme gitmiyor, sadece balonu kapatıyordu. Üçüncüsü, sıradaki balon, bağlandığı afiş ekranın dışındayken ya da üstte bir film açıkken gelirse hiç açılmıyor ve bir daha denenmiyordu. Sayfanın içine yerleşen <code>TipView</code>'a geçince üçü de ortadan kalktı: hiçbir şeyin üstünü örtmüyor, dokunmaları engellemiyor ve görünmesi için bir “sunum” anı gerekmiyor. Son bir ayrıntı: <code>TipView</code>'ın oku her zaman kartın ortasında duruyor. Afiş ipuçlarında bu ok ortadaki afişi gösterirken basma animasyonu soldaki ilk afişte oynuyordu; ikisi farklı şeyi gösteriyordu. Mesaj zaten “herhangi bir afiş” dediği için afiş ipuçlarında oku kaldırdık; ok sadece bütün vitrini ve bütün listeyi gösteren ipuçlarında var. Ayrıca derleyici <code>#Rule</code> içinde “main actor'e bağlı özellik izole olmayan yerden okunamaz” dedi; TipKit kuralları arka planda değerlendiriyor. Çözüm <code>Shape</code>'te yaptığımızın aynısı: <code>MovieTips</code>'i ve <code>AnimatedTip</code> protokolünü <code>nonisolated</code> yaptık.</div></div>
 <div class="callout"><span class="pill why">Testte</span><div>Diğer UI testlerinde ipuçları kapalı: <code>-ui-testing</code> ile açılınca <code>Tips.hideAllTipsForTesting()</code> çağrılıyor. <code>TipsUITests</code> ise <code>-show-tips</code> ile turun tamamını yürüyor ve her adımda sadece bir ipucunun göründüğünü kontrol ediyor. Ayarlar'daki “Karşılama ve İpuçlarını Yeniden Göster” bir sonraki açılışta <code>Tips.resetDatastore()</code> çalıştırıyor; bu fonksiyon <code>Tips.configure()</code>'dan önce çağrılmak zorunda. Sıfırlama “karşılama bitti” parametresini de unuttuğu için <code>RootView</code>, karşılama ekranı açık olmadığı her açılışta bunu TipKit'e yeniden söylüyor.</div></div>
 </article>
 <article class="c" id="welcome-sheet">

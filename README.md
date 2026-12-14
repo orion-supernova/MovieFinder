@@ -147,6 +147,8 @@ There's no "Sync Now" button, because iCloud syncs on its own schedule and offer
 2. Open `MovieFinder.xcodeproj` in Xcode 27 and press **⌘R**.
 3. Paste your key on the welcome screen.
 
+**iCloud sync** turns on by itself when the device is signed in to iCloud. In the simulator, sign in under **Settings › Apple Account** first, or favorites stay on that simulator. On a real iPhone, iCloud needs signing with a **paid Apple Developer account**: see [Running on your own iPhone](#running-on-your-own-iphone) below. Without it, everything else works and favorites are saved on the device. The app always says which one it's doing in **Settings**.
+
 <details>
 <summary><b>Step-by-step: getting a TMDB key</b></summary>
 
@@ -168,6 +170,7 @@ cp Config/Secrets.example.plist Shared/Resources/Secrets.plist   # git-ignored
 The app checks, in order: `TMDB_API_KEY` environment variable → Keychain → `Secrets.plist`.
 </details>
 
+<a id="running-on-your-own-iphone"></a>
 <details>
 <summary><b>Running on your own iPhone</b></summary>
 
