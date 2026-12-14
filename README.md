@@ -1,7 +1,5 @@
 <p align="center">
-  <img src="Docs/Images/icon.png" width="128" alt="MovieFinder icon">
-  &nbsp;&nbsp;
-  <img src="Docs/Images/icon-dark.png" width="128" alt="MovieFinder icon in dark mode">
+  <img src="Docs/Images/icon.png" width="128" alt="MovieFinder icon"> <img src="Docs/Images/icon-dark.png" width="128" alt="MovieFinder icon in dark mode">
 </p>
 
 <h1 align="center">MovieFinder</h1>
